@@ -3,6 +3,7 @@ import yfinance as yf
 import plotly.graph_objs as go
 import pandas as pd
 from datetime import datetime
+from signals import signal_history, outcomes
 
 # ==========================================
 # 1. INITIALIZATION & COMPACT NEON STYLING
@@ -121,7 +122,7 @@ with st.expander("ℹ️ About This Project: Purpose & Architecture", expanded=F
 <h5 style="color: #38bdf8; margin-top: 0; margin-bottom: 4px;">🧠 Applied Quantitative Logic</h5>
 <ul style="padding-left: 15px; margin-bottom: 0;">
 <li><b>Feature Engineering:</b> Executes rolling transformations over historical time-series (50/200-day Averages) to extract momentum and reduce noise.</li>
-<li><b>Explainable Logic:</b> Uses deterministic logic structures for directional signals (<i>Accumulate, Hold, Avoid</i>) paired with clear breakdowns.</li>
+<li><b>Explainable Logic:</b> Uses deterministic logic structures for trend labels (<i>Uptrend, Mixed trend, Downtrend</i>) paired with clear breakdowns.</li>
 <li><b>Resilient ETL Pipeline:</b> Automated caching handles real-time retrieval, cleans missing entries, and dynamically processes API payloads.</li>
 <li><b>Context Synthesis:</b> Integrates news sentiment and Wall Street targets to ground math in real-world business realities.</li>
 </ul>
@@ -137,12 +138,12 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("### ◷ Timeframe")
 history_years = st.sidebar.radio("View history for the last:", [1, 2, 3, 5], format_func=lambda x: f"{x} Year{'s' if x > 1 else ''}")
 
-def format_large_number(num):
+def format_large_number(num, currency):
     if num is None: return "N/A"
-    if num >= 1e12: return f"${num/1e12:.2f} Trillion"
-    if num >= 1e9: return f"${num/1e9:.2f} Billion"
-    if num >= 1e6: return f"${num/1e6:.2f} Million"
-    return f"${num}"
+    if num >= 1e12: return f"{currency} {num/1e12:.2f} Trillion"
+    if num >= 1e9: return f"{currency} {num/1e9:.2f} Billion"
+    if num >= 1e6: return f"{currency} {num/1e6:.2f} Million"
+    return f"{currency} {num}"
 
 def analyze_vibe(text):
     """User-friendly news vibe check."""
@@ -160,31 +161,40 @@ def analyze_vibe(text):
     else: return "Calm 🟡", "#fbbf24"
 
 @st.cache_data(ttl=3600)
-def fetch_company_data(ticker, years):
+def fetch_company_data(ticker):
     try:
         stock = yf.Ticker(ticker)
-        df_full = stock.history(period="5y").dropna(subset=['Close'])
+        df_full = stock.history(period="5y", interval="1d", auto_adjust=True).dropna(subset=['Close'])
         
-        if df_full.empty: return None, None, None, None
+        # Use only prior exchange-local calendar dates to exclude a partial daily bar.
+        df_full = df_full.loc[df_full.index.normalize() < pd.Timestamp.now(tz=df_full.index.tz).normalize()]
+        if df_full.empty: return None, None, None
             
         df_full.reset_index(inplace=True)
-        info = stock.info
-        news = stock.news[:4] if stock.news else []
+        try:
+            info = stock.info or {}
+        except Exception:
+            info = {}
+        try:
+            news = (stock.news or [])[:4]
+        except Exception:
+            news = []
         
-        cutoff_date = pd.Timestamp.now(tz=df_full['Date'].dt.tz) - pd.DateOffset(years=years)
-        df_view = df_full[df_full['Date'] >= cutoff_date].copy()
         
-        return df_view, df_full, info, news
+        return df_full, info, news
     except Exception:
-        return None, None, None, None
+        return None, None, None
 
 with st.spinner("Fetching market data..."):
-    df_view, df_full, info, news = fetch_company_data(ticker_input, history_years)
+    df_full, info, news = fetch_company_data(ticker_input)
 
-if df_view is None or df_view.empty:
-    st.error(f"Stock '{ticker_input}' could not be found. Please double check the ticker symbol.")
+if df_full is None or df_full.empty:
+    st.error(f"Stock '{ticker_input}' has no price history available right now. Check the ticker or retry the data feed.")
     st.stop()
 
+cutoff_date = df_full['Date'].max() - pd.DateOffset(years=history_years)
+df_view = df_full.loc[df_full['Date'] >= cutoff_date].copy()
+currency = info.get('currency') or ''
 company_name = info.get('shortName', ticker_input) if info else ticker_input
 current_price = float(df_view['Close'].iloc[-1])
 start_price = float(df_view['Close'].iloc[0])
@@ -200,7 +210,7 @@ tab1, tab2, tab3 = st.tabs(["✦ Learn & Discover", "◷ Price History", "⟡ Sm
 with tab1:
     summary = info.get('longBusinessSummary', 'Detailed company overview is not available for this stock.')
     sector = info.get('sector', 'Unknown Sector')
-    mcap = format_large_number(info.get('marketCap'))
+    mcap = format_large_number(info.get('marketCap'), currency)
     target_price = info.get('targetMeanPrice', 'N/A')
     
     st.markdown(f"""<div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -224,7 +234,7 @@ A <span class="hover-tooltip">Stock<span class="tooltiptext">Also known as 'equi
 <div style='color: #94a3b8; font-size: 0.8rem; margin-bottom: 8px;'><b>Sector:</b> {sector} &nbsp;|&nbsp; <b>Total Value:</b> {mcap}</div>
 <div class="scrollable-text">{summary}</div>
 <div style='font-size: 0.85rem; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 6px;'>
-<b>Wall Street Target:</b> Current price is <b>${current_price:.2f}</b>. Analysts expect a 1-year target around <b>${target_price if target_price != 'N/A' else 'Unavailable'}</b>.
+<b>Wall Street Target:</b> Current price is <b>{currency} {current_price:.2f}</b>. Analysts expect a 1-year target around <b>{currency} {target_price if target_price != 'N/A' else 'Unavailable'}</b>.
 </div>
 </div>""", unsafe_allow_html=True)
     
@@ -291,7 +301,7 @@ with tab2:
     st.markdown(f"""<div style='padding-bottom: 2px;'>
 <h4 style='color: #f8fafc; margin: 0;'>Price History ({history_years} Year{'s' if history_years > 1 else ''})</h4>
 <p style='font-size: 0.88rem; color: #cbd5e1; margin-top: 4px;'>
-A share bought {history_years} year{'s' if history_years > 1 else ''} ago at <b>${start_price:.2f}</b> is now worth <b>${current_price:.2f}</b>. 
+The adjusted close on {df_view['Date'].iloc[0]:%d %b %Y} was <b>{currency} {start_price:.2f}</b>. The latest adjusted close is <b>{currency} {current_price:.2f}</b>. 
 Overall, the price has <span style='color: {color}; font-weight: bold;'>{direction} by {abs(pct_change):.2f}%</span>.
 </p>
 </div>""", unsafe_allow_html=True)
@@ -308,7 +318,7 @@ Overall, the price has <span style='color: {color}; font-weight: bold;'>{directi
         height=300,
         margin=dict(l=0, r=0, t=5, b=0), hovermode="x unified",
         xaxis=dict(showgrid=False, showticklabels=True), 
-        yaxis=dict(showgrid=True, gridcolor='rgba(255,255,255,0.05)', tickprefix="$")
+        yaxis=dict(showgrid=True, gridcolor='rgba(255,255,255,0.05)', title=currency or "Adjusted close")
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -316,39 +326,35 @@ Overall, the price has <span style='color: {color}; font-weight: bold;'>{directi
 # TAB 3: SMART INSIGHT (HTML Code Bug Completely Resolved)
 # ------------------------------------------
 with tab3:
-    df_full['50_Day_Avg'] = df_full['Close'].rolling(window=50).mean()
-    df_full['200_Day_Avg'] = df_full['Close'].rolling(window=200).mean()
-    
-    latest_50 = float(df_full['50_Day_Avg'].dropna().iloc[-1]) if not df_full['50_Day_Avg'].dropna().empty else current_price
-    latest_200 = float(df_full['200_Day_Avg'].dropna().iloc[-1]) if not df_full['200_Day_Avg'].dropna().empty else current_price
-    
-    if current_price > latest_50 and latest_50 > latest_200:
-        recommendation = "BUY / ACCUMULATE"
-        rec_color = "#4ade80"
-        rec_desc = "Strong upward momentum. The mathematical trend indicates positive momentum."
-    elif current_price < latest_50 and latest_50 < latest_200:
-        recommendation = "SELL / AVOID"
-        rec_color = "#f43f5e"
-        rec_desc = "Downward trend. Market momentum is currently negative."
+    frame = signal_history(df_full.set_index("Date")["Close"])
+    latest = frame.iloc[-1]
+    st.subheader("How has this signal performed?")
+    st.caption(f"{ticker_input} · Adjusted daily closes through {frame.index[-1]:%d %b %Y}. "
+               "This study uses all available history in the five-year download.")
+    if pd.isna(latest["signal"]):
+        st.info(f"{len(frame)} closes available. The trend signal needs 200.")
     else:
-        recommendation = "HOLD / CAUTIOUS"
-        rec_color = "#fbbf24"
-        rec_desc = "Consolidating. A clear upward or downward path has not established yet."
-
-    st.markdown(f"""<div style='padding-bottom: 2px;'>
-<h4 style='color: #f8fafc; margin: 0;'>Smart Market Guidance for {company_name}</h4>
-<p style='font-size: 0.88rem; color: #cbd5e1; margin-top: 4px;'>We use standard mathematical price averages to filter out daily noise and highlight the main direction.</p>
-</div>
-<div class="glass-card" style="border-top: 3px solid {rec_color}; padding: 14px;">
-<h2 style='color: {rec_color}; margin-top:0; margin-bottom: 4px; font-size: 1.7rem; text-align: center; letter-spacing: 1px;'>{recommendation}</h2>
-<p style='font-size: 0.88rem; color: #f8fafc; text-align: center; margin-bottom: 12px;'>{rec_desc}</p>
-<div class="reasoning-box">
-<h5 style='color: #38bdf8; margin-top:0; margin-bottom: 6px;'>⟡ How We Got This Result (Step-by-Step)</h5>
-<ul style='margin-bottom: 0; color: #e2e8f0; line-height: 1.5; font-size: 0.82rem; padding-left: 18px;'>
-<li><b>Short-Term Mood:</b> The 50-day average price is <b>${latest_50:.2f}</b>.</li>
-<li><b>Long-Term Base:</b> The 200-day average price is <b>${latest_200:.2f}</b>.</li>
-<li><b>Conclusion:</b> Because today's price (<b>${current_price:.2f}</b>) is <b>{'higher' if current_price > latest_50 else 'lower'}</b> than the short-term average, and the short-term average is <b>{'higher' if latest_50 > latest_200 else 'lower'}</b> than the long-term average, logic suggests: <b>{recommendation.split(' / ')[0]}</b>.</li>
-</ul>
-</div>
-</div>
-<div style='text-align: right; font-size: 10px; color: rgba(255,255,255,0.3); margin-top: -4px;'>Calculations processed locally based on quantitative metrics. Educational purposes only.</div>""", unsafe_allow_html=True)
+        st.metric("Current trend", latest["signal"])
+        st.write(f"Adjusted close {latest['close']:,.2f} · 50-session average "
+                 f"{latest['short']:,.2f} · 200-session average {latest['long']:,.2f}.")
+        st.caption("Uptrend requires close > 50-session average > 200-session average. "
+                   "Downtrend reverses both comparisons. All other combinations are mixed.")
+        baseline, matched = outcomes(frame)
+        if baseline.empty:
+            st.info("The first signal needs 20 more trading sessions to have a completed outcome.")
+        else:
+            st.write(f"From {baseline.index[0]:%d %b %Y} to {baseline.index[-1]:%d %b %Y}, "
+                     f"{len(matched)} eligible dates had this trend, including "
+                     f"{int(matched['episode_start'].sum())} distinct episode starts.")
+            rows = []
+            for label, subset in [(str(latest['signal']), matched), ("All eligible dates", baseline)]:
+                returns = subset["forward"]
+                rows.append({"Signal on observation date": label, "Completed outcomes": len(returns),
+                             "Higher after 20 sessions": f"{(returns > 0).mean():.1%}" if len(returns) else "—",
+                             "Median 20-session return": f"{returns.median():+.2%}" if len(returns) else "—"})
+            st.table(pd.DataFrame(rows).set_index("Signal on observation date"))
+            st.caption("The comparison uses the same ticker and dates with complete outcomes. "
+                       "Consecutive signals share future sessions, so these observations are correlated. "
+                       "The percentages describe this historical period.")
+            if matched['episode_start'].sum() < 5:
+                st.info("Fewer than five completed episode starts. Evidence for this trend is limited.")
