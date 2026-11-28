@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Anomaly Purge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #05050a; overflow: hidden;
+            font-family: 'Share Tech Mono', monospace;
+            touch-action: none; /* Prevent scroll on mobile */
+            user-select: none;
+        }
+
+        #gameCanvas {
+            display: block; width: 100%; height: 100%;
+        }
+
+        /* UI OVERLAY */
+        #ui-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 10;
+        }
+
+        .hud-top {
+            position: absolute; top: 20px; left: 20px; right: 20px;
+            display: flex; justify-content: space-between; align-items: flex-start;
+        }
+
+        .score-container {
+            color: #00ffcc; text-shadow: 0 0 10px #00ffcc;
+        }
+        .score-title { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+        .score-value { font-family: 'Orbitron', sans-serif; font-size: 32px; font-weight: 900; margin-top: 5px; }
+        .multiplier { color: #ff00ff; font-size: 18px; text-shadow: 0 0 10px #ff00ff; transition: transform 0.1s; }
+        .multiplier.bump { transform: scale(1.5); }
+
+        .health-container { text-align: right; width: 200px; }
+        .health-title { color: #ff007f; font-size: 14px; letter-spacing: 2px; text-shadow: 0 0 10px #ff007f; margin-bottom: 5px;}
+        .health-bar-bg { background: rgba(255, 0, 127, 0.2); border: 1px solid #ff007f; height: 15px; width: 100%; border-radius: 4px; overflow: hidden; box-shadow: 0 0 10px rgba(255,0,127,0.4); }
+        .health-bar-fill { background: #ff007f; height: 100%; width: 100%; transition: width 0.2s ease-out; box-shadow: 0 0 15px #ff007f; }
+
+        /* SCREENS */
+        .screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 10, 0.85); backdrop-filter: blur(5px);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            pointer-events: all; z-index: 20; transition: opacity 0.3s;
+        }
+        .hidden { opacity: 0; pointer-events: none !important; }
+
+        .title { font-family: 'Orbitron', sans-serif; font-size: 48px; color: transparent; -webkit-text-stroke: 2px #00ffcc; text-shadow: 0 0 25px rgba(0,255,204,0.6); margin-bottom: 10px; text-align: center;}
+        .subtitle { color: #cbd5e1; font-size: 16px; margin-bottom: 40px; text-align: center; max-width: 400px; line-height: 1.5; }
+        .subtitle span { color: #ff007f; font-weight: bold; }
+
+        .btn {
+            background: rgba(0, 255, 204, 0.1); border: 2px solid #00ffcc; color: #00ffcc;
+            font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: bold;
+            padding: 15px 40px; border-radius: 8px; cursor: pointer; text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.4), inset 0 0 10px rgba(0, 255, 204, 0.2);
+            transition: all 0.2s;
+        }
+        .btn:hover { background: #00ffcc; color: #000; box-shadow: 0 0 30px #00ffcc; transform: scale(1.05); }
+        .btn:active { transform: scale(0.95); }
+
+        .game-over-title { color: #ff007f; -webkit-text-stroke: 0px; text-shadow: 0 0 30px #ff007f; }
+        .final-score { font-family: 'Orbitron', sans-serif; font-size: 64px; color: #fff; text-shadow: 0 0 20px #00ffcc; margin: 20px 0; }
+
+        /* FIREWALL VISUAL */
+        #firewall-line {
+            position: absolute; bottom: 15%; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 255, 204, 0.5); box-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc;
+            z-index: 5; opacity: 0.5; pointer-events: none;
+        }
+        .firewall-text {
+            position: absolute; bottom: calc(15% + 5px); left: 20px; color: #00ffcc; font-size: 12px; letter-spacing: 2px; text-shadow: 0 0 5px #00ffcc; opacity: 0.7; pointer-events: none;
+        }
+
+        /* SCANLINES */
+        .scanlines {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px; pointer-events: none; z-index: 100; opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui-layer">
+        <div class="hud-top">
+            <div class="score-container">
+                <div class="score-title">Data Purified</div>
+                <div class="score-value" id="scoreDisplay">0</div>
+                <div class="multiplier" id="multiplierDisplay">x1</div>
+            </div>
+            <div class="health-container">
+                <div class="health-title">Firewall Integrity</div>
+                <div class="health-bar-bg"><div class="health-bar-fill" id="healthFill"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="firewall-line"></div>
+    <div class="firewall-text">SYSTEM FIREWALL SECURE</div>
+    <div class="scanlines"></div>
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="screen">
+        <div class="title">ANOMALY PURGE</div>
+        <div class="subtitle">
+            Defend the neural network. Let green data packets pass. <br><br>
+            Tap or click the <span>RED ANOMALIES</span> to purge them before they breach the firewall. Do not purge healthy data!
+        </div>
+        <button class="btn" onclick="startGame()">Initialize Protocol</button>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameOverScreen" class="screen hidden">
+        <div class="title game-over-title">SYSTEM BREACH</div>
+        <div class="subtitle" style="margin-bottom: 10px;">Final Purge Count</div>
+        <div class="final-score" id="finalScoreDisplay">0</div>
+        <button class="btn" style="margin-top: 30px;" onclick="resetGame()">Reboot System</button>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // UI Elements
+    const scoreEl = document.getElementById('scoreDisplay');
+    const multEl = document.getElementById('multiplierDisplay');
+    const healthEl = document.getElementById('healthFill');
+    const startScreen = document.getElementById('startScreen');
+    const gameOverScreen = document.getElementById('gameOverScreen');
+    const finalScoreEl = document.getElementById('finalScoreDisplay');
+    
+    // Game State
+    let isPlaying = false;
+    let score = 0;
+    let health = 100;
+    let multiplier = 1;
+    let streak = 0;
+    let frameCount = 0;
+    let difficulty = 1;
+    let shakeTime = 0;
+    let gridOffset = 0;
+
+    // Entities
+    let packets = [];
+    let particles = [];
+    let floatingTexts = [];
+
+    // Audio Context (Synthesized retro sounds)
+    let audioCtx;
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(type) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        const now = audioCtx.currentTime;
+        
+        if (type === 'hit') {
+            // Anomaly destroyed (high tech zap)
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(800, now);
+            osc.frequency.exponentialRampToValueAtTime(300, now + 0.1);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+            osc.start(now);
+            osc.stop(now + 0.1);
+        } else if (type === 'error') {
+            // Bad click / Breach (low buzz)
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, now);
+            osc.frequency.linearRampToValueAtTime(100, now + 0.3);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.3);
+        }
+    }
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Classes
+    class Packet {
+        constructor() {
+            this.radius = Math.random() * 8 + 12;
+            this.x = Math.random() * (canvas.width - this.radius * 2) + this.radius;
+            this.y = -50;
+            
+            // 30% chance for anomaly at base difficulty, scales up
+            this.isAnomaly = Math.random() < Math.min(0.3 + (difficulty * 0.05), 0.7);
+            
+            this.speedY = (Math.random() * 2 + 2) * (1 + difficulty * 0.1);
+            this.speedX = 0;
+            this.phase = Math.random() * Math.PI * 2;
+            
+            if (this.isAnomaly) {
+                this.color = '#ff007f';
+                this.glow = 'rgba(255, 0, 127, 0.6)';
+                this.wobbleSpeed = Math.random() * 0.1 + 0.05;
+                this.wobbleAmp = Math.random() * 2 + 1;
+            } else {
+                this.color = '#0aff68';
+                this.glow = 'rgba(10, 255, 104, 0.6)';
+                this.wobbleSpeed = 0;
+                this.wobbleAmp = 0;
+            }
+            this.markedForDeletion = false;
+        }
+
+        update() {
+            this.y += this.speedY;
+            if (this.isAnomaly) {
+                this.speedX = Math.sin(frameCount * this.wobbleSpeed + this.phase) * this.wobbleAmp;
+                this.x += this.speedX;
+            }
+
+            // Firewall Breach (Firewall is at bottom 15%)
+            const firewallY = canvas.height * 0.85;
+            if (this.y + this.radius > firewallY && !this.markedForDeletion) {
+                if (this.isAnomaly) {
+                    takeDamage(15);
+                    createParticles(this.x, firewallY, '#ff0000', 30);
+                    shakeScreen(15);
+                    playSound('error');
+                    resetMultiplier();
+                } else {
+                    // Normal packet passed safely (good!)
+                    addScore(5);
+                }
+                this.markedForDeletion = true;
+            }
+        }
+
+        draw(ctx) {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = this.color;
+            ctx.fill();
+            
+            // Core
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius * 0.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.shadowBlur = 0;
+            ctx.fill();
+            ctx.closePath();
+
+            // Glitch effect for anomalies
+            if (this.isAnomaly && Math.random() > 0.8) {
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(this.x - this.radius, this.y - 2, this.radius * 2, 4);
+            }
+        }
+    }
+
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 5 + 2;
+            this.vx = Math.cos(angle) * velocity;
+            this.vy = Math.sin(angle) * velocity;
+            this.radius = Math.random() * 3 + 1;
+            this.color = color;
+            this.life = 1.0;
+            this.decay = Math.random() * 0.03 + 0.02;
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.life -= this.decay;
+        }
+        draw(ctx) {
+            ctx.globalAlpha = Math.max(0, this.life);
+            ctx.fillStyle = this.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1.0;
+            ctx.shadowBlur = 0;
+        }
+    }
+
+    class FloatingText {
+        constructor(x, y, text, color) {
+            this.x = x;
+            this.y = y;
+            this.text = text;
+            this.color = color;
+            this.life = 1.0;
+            this.vy = -1.5;
+        }
+        update() {
+            this.y += this.vy;
+            this.life -= 0.02;
+        }
+        draw(ctx) {
+            ctx.globalAlpha = Math.max(0, this.life);
+            ctx.fillStyle = this.color;
+            ctx.font = 'bold 20px Orbitron';
+            ctx.textAlign = 'center';
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = this.color;
+            ctx.fillText(this.text, this.x, this.y);
+            ctx.globalAlpha = 1.0;
+            ctx.shadowBlur = 0;
+        }
+    }
+
+    // Input Handling
+    canvas.addEventListener('pointerdown', (e) => {
+        if (!isPlaying) return;
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+
+        let hit = false;
+        // Check from back to front (top rendered first)
+        for (let i = packets.length - 1; i >= 0; i--) {
+            let p = packets[i];
+            const dist = Math.hypot(mouseX - p.x, mouseY - p.y);
+            
+            // Generous hitbox for mobile
+            if (dist < p.radius + 20) {
+                hit = true;
+                if (p.isAnomaly) {
+                    // Correct Kill
+                    createParticles(p.x, p.y, p.color, 15);
+                    const pts = 10 * multiplier;
+                    addScore(pts);
+                    floatingTexts.push(new FloatingText(p.x, p.y, `+${pts}`, '#00ffcc'));
+                    playSound('hit');
+                    
+                    streak++;
+                    if (streak > 5) updateMultiplier(2);
+                    if (streak > 15) updateMultiplier(3);
+                    if (streak > 30) updateMultiplier(4);
+                    
+                    shakeScreen(3);
+                } else {
+                    // Wrong Kill (Hit normal data)
+                    createParticles(p.x, p.y, '#ff0000', 10);
+                    takeDamage(10);
+                    floatingTexts.push(new FloatingText(p.x, p.y, `CORRUPTED`, '#ff0000'));
+                    playSound('error');
+                    resetMultiplier();
+                    shakeScreen(8);
+                }
+                p.markedForDeletion = true;
+                break; // Only hit one at a time
+            }
+        }
+    });
+
+    // Game Functions
+    function createParticles(x, y, color, amount) {
+        for (let i = 0; i < amount; i++) particles.push(new Particle(x, y, color));
+    }
+
+    function addScore(pts) {
+        score += pts;
+        scoreEl.innerText = score;
+    }
+
+    function takeDamage(amt) {
+        health -= amt;
+        if (health < 0) health = 0;
+        healthEl.style.width = health + '%';
+        if (health <= 0) gameOver();
+    }
+
+    function updateMultiplier(newMult) {
+        if (multiplier !== newMult) {
+            multiplier = newMult;
+            multEl.innerText = `x${multiplier}`;
+            multEl.classList.add('bump');
+            setTimeout(() => multEl.classList.remove('bump'), 150);
+        }
+    }
+
+    function resetMultiplier() {
+        streak = 0;
+        updateMultiplier(1);
+    }
+
+    function shakeScreen(duration) {
+        shakeTime = duration;
+    }
+
+    function drawGrid() {
+        ctx.strokeStyle = 'rgba(0, 255, 204, 0.05)';
+        ctx.lineWidth = 1;
+        const gridSize = 50;
+        
+        gridOffset = (gridOffset + 1) % gridSize;
+        
+        ctx.beginPath();
+        for (let x = 0; x < canvas.width; x += gridSize) {
+            ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height);
+        }
+        for (let y = gridOffset; y < canvas.height; y += gridSize) {
+            ctx.moveTo(0, y); ctx.lineTo(canvas.width, y);
+        }
+        ctx.stroke();
+    }
+
+    // Main Loop
+    function animate() {
+        if (!isPlaying) return;
+        requestAnimationFrame(animate);
+        frameCount++;
+
+        // Clear & Shake
+        ctx.fillStyle = '#05050a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.save();
+        if (shakeTime > 0) {
+            const dx = (Math.random() - 0.5) * 10;
+            const dy = (Math.random() - 0.5) * 10;
+            ctx.translate(dx, dy);
+            shakeTime--;
+        }
+
+        drawGrid();
+
+        // Spawn Packets (Gets faster over time)
+        const spawnRate = Math.max(15, 50 - difficulty * 3);
+        if (frameCount % Math.floor(spawnRate) === 0) {
+            packets.push(new Packet());
+        }
+
+        // Difficulty scaling
+        if (frameCount % 600 === 0) difficulty += 0.5;
+
+        // Update & Draw Packets
+        packets = packets.filter(p => !p.markedForDeletion);
+        packets.forEach(p => {
+            p.update();
+            p.draw(ctx);
+        });
+
+        // Particles
+        particles = particles.filter(p => p.life > 0);
+        ctx.globalCompositeOperation = 'screen';
+        particles.forEach(p => {
+            p.update();
+            p.draw(ctx);
+        });
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Text
+        floatingTexts = floatingTexts.filter(t => t.life > 0);
+        floatingTexts.forEach(t => {
+            t.update();
+            t.draw(ctx);
+        });
+
+        ctx.restore();
+    }
+
+    function startGame() {
+        initAudio();
+        startScreen.classList.add('hidden');
+        gameOverScreen.classList.add('hidden');
+        
+        // Reset State
+        score = 0; scoreEl.innerText = '0';
+        health = 100; healthEl.style.width = '100%';
+        multiplier = 1; multEl.innerText = 'x1';
+        streak = 0;
+        difficulty = 1;
+        frameCount = 0;
+        packets = [];
+        particles = [];
+        floatingTexts = [];
+        
+        isPlaying = true;
+        animate();
+    }
+
+    function gameOver() {
+        isPlaying = false;
+        finalScoreEl.innerText = score;
+        gameOverScreen.classList.remove('hidden');
+    }
+
+    function resetGame() {
+        startGame();
+    }
+</script>
+</body>
+</html>
+
