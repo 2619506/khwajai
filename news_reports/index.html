@@ -277,14 +277,14 @@ article .lens:empty+.copy{display:flex;flex-direction:column;justify-content:saf
 #play{font-size:13px;font-weight:600;color:#a4e9ff;gap:6px}
 #play svg{width:16px;height:16px;filter:drop-shadow(0 0 6px #00aaff)}
 #play[aria-pressed=true]{color:#65ffd8}
-#upcoming{width:min(990px,91vw);position:relative;left:50%;transform:translateX(-50%);margin-top:12px;display:flex;align-items:center;gap:15px}
-#upcoming b{font:600 11px Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap;color:#c9f6ff;text-shadow:0 1px 5px #001}
-#strip{display:flex;gap:8px;flex:1;min-width:0}
-#strip button{flex:1;min-width:0;height:67px;padding:5px 8px;gap:9px;background:#05172bbb;backdrop-filter:blur(14px);border:1px solid #99dfff36;color:#edf8ff;font-size:12px;line-height:1.3;border-radius:9px;text-align:left;justify-content:flex-start}
-#strip button:hover,#strip button:focus-visible{background:#123953db;border-color:#75deff}
-#strip em{display:block;color:#8ce5ff;font:11px Consolas,monospace;margin-bottom:3px}
-#strip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#strip img{height:45px;width:45px;object-fit:cover;border-radius:5px}
+
+
+
+
+
+
+
+
 .rail{display:none}
 .foot{margin-top:9px;max-width:100%;gap:9px;flex-wrap:wrap}
 @media(min-width:1051px){
@@ -305,17 +305,17 @@ article .copy p{font-size:clamp(16px,1.26vw,19px)}
 main{padding:108px 0 12px}
 .frame{height:clamp(410px,calc(100svh - 255px),690px)}
 }
-@media(min-width:761px) and (max-width:1050px){section{width:min(600px,63vw)}#strip button:nth-child(4){display:none}}
+@media(min-width:761px) and (max-width:1050px){section{width:min(600px,63vw)}}
 @media(max-width:760px){
 section{width:min(90vw,480px)}
-#upcoming{gap:6px;width:94vw;margin-top:12px}
-#upcoming b{font-size:10px;letter-spacing:.5px;white-space:normal;width:31px}
-#strip{gap:5px}
-#strip button{height:66px;padding:5px;font-size:11px;display:block;overflow:hidden;position:relative}
-#strip img{position:absolute;inset:0;width:100%;height:100%;opacity:.27;z-index:-1}
-#strip em{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#strip span{text-shadow:0 1px 4px #000;font-weight:600}
-#strip button:nth-child(4){display:none}
+
+
+
+
+
+
+
+
 #prev,#next{top:calc(100% + 34px)}
 .foot{gap:0 4px;width:calc(100% - 80px);margin-top:7px;min-height:53px;padding:3px}
 #play{font-size:11px;padding:3px;gap:2px}
@@ -334,7 +334,84 @@ article,.wing{--pic:clamp(115px,22svh,210px)}
 #installInfo{padding:24px}
 #menu{max-height:88svh}
 #installInfo::backdrop{backdrop-filter:blur(7px);background:#02081ab3}
-@media(display-mode:standalone){main{padding-bottom:max(14px,env(safe-area-inset-bottom))}}</style></head><body><div id="scene" aria-hidden="true"><canvas></canvas></div><header><button id="openList" popovertarget="drawer" title="Headlines, weather and time" aria-label="Headlines, weather and time"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="home" title="For you"><i>60</i>Smart</button><nav id="categories" aria-label="News categories"></nav><div class="tools"><button id="search" aria-label="Search" title="Search"></button><button id="motion" aria-label="Pause space" title="Pause space"></button></div></header><button id="clear" title="View space" aria-label="View space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg><span hidden>View space</span></button><main><section><div id="find" hidden><input type="search" aria-label="Search" placeholder="Search this feed"></div><div class="frame"><button id="prev" title="Previous story" aria-label="Previous story"></button><button class="wing before" hidden></button><button class="wing after" hidden></button><article id="story" aria-live="polite">Loading stories…</article><button id="next" title="Next story" aria-label="Next story"></button></div><div class="rail" aria-hidden="true"><b></b></div><div class="foot"><button popovertarget="menu" id="browse"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h14M2 18h18"/></svg><span id="heading">For you</span></button><button id="play" aria-pressed="false" title="Start slideshow"></button><span id="position"></span><button id="new" hidden></button><span id="status">Checking feeds…</span></div><div id="upcoming"><b>Up next</b><div id="strip"></div></div></section><nav id="menu" popover><div class="row"><button id="prefs"></button><button id="theme" aria-label="Switch theme"></button><button popovertarget="menu" aria-label="Close menu">✕</button></div><button id="installEntry" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg><span><b id="entryLabel">Install 60Smart</b><small id="entryNote"></small></span><span class="spacer"></span>›</button><div id="views"></div><div id="topics"></div><label>Slideshow interval<select id="speed"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Glass opacity<input id="glass" type="range" min="35" max="96"></label></nav></main><aside id="drawer" popover><div class="row"><select id="city" aria-label="Forecast city"></select><span class="spacer"></span><button id="closeList" popovertarget="drawer" aria-label="Close list">✕</button></div><div class="row"><time id="clock"></time><span id="today"></span></div><div id="weather"></div><div class="row listTitle"><h2 id="listTitle">Headlines</h2><span class="spacer"></span><span id="count"></span></div><div id="queue"></div></aside><dialog><form method="dialog"><div class="row"><h2>Choose your interests</h2><span class="spacer"></span
+@media(display-mode:standalone){main{padding-bottom:max(14px,env(safe-area-inset-bottom))}}/* Stacked stories */
+.frame{isolation:isolate;perspective:1400px}
+#story{z-index:7}
+article.ghost{z-index:8;backface-visibility:hidden;pointer-events:none}
+#prev,#next{z-index:10}
+@media(min-width:761px){
+ section{width:min(46vw,710px)}
+ .frame{height:clamp(435px,calc(100svh - 165px),830px);--side:min(14vw,216px);--edge:min(2.38vw,38px)}
+ .frame .wing{--offset:calc(var(--layer)*var(--edge));position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;width:var(--side);height:calc(90% - var(--layer)*5%);top:calc(5% + var(--layer)*2.5%);padding:0;overflow:hidden;border:1px solid #9ee1ff57;z-index:calc(5 - var(--layer));opacity:1;transform:rotateY(calc(var(--dir)*-14deg));box-shadow:0 6px 24px #0009,inset 0 0 20px #83cfff13;background:linear-gradient(140deg,#72dfff14,transparent),rgb(var(--glass)/.89);transition:translate .3s,border-color .3s}
+ .frame .before{left:auto;right:calc(100% - 3px + var(--offset));transform-origin:right center;border-radius:14px 0 0 7px}
+ .frame .after{left:calc(100% - 3px + var(--offset));transform-origin:left center;border-radius:0 7px 14px 0}
+ .frame .wing:after{background:linear-gradient(calc(var(--dir)*90deg),#0109167a,transparent 22%,transparent 96%,#9cdfff23)}
+ .frame .wing:hover,.frame .wing:focus-visible{translate:calc(var(--dir)*6px) 0;border-color:#91edff}
+ .frame .wing .copy{height:auto;padding:18px 13px;position:relative}
+ .frame .wing .lens,.frame .wing .lens:has(img){height:36%;flex:none}
+ .frame .wing .cover{height:100%;filter:saturate(.87) brightness(.83)}
+ .frame .wing .meta,.frame .wing .byline,.frame .wing strong{visibility:visible}
+ .frame .wing .meta,.frame .wing .byline{font-size:11px;letter-spacing:.6px;line-height:1.7;margin-bottom:12px}
+ .frame .wing strong{font-size:clamp(16px,1.35vw,22px);-webkit-line-clamp:6;line-height:1.23;text-wrap:pretty}
+ .frame .leaf .copy{padding:0;position:absolute;top:38%;bottom:5%;width:var(--edge);overflow:hidden}
+ .frame .leaf.before .copy{left:0}
+ .frame .leaf.after .copy{right:0}
+ .frame .leaf .meta,.frame .leaf .byline{display:none}
+ .frame .leaf strong{writing-mode:vertical-rl;display:block;width:100%;height:100%;font:500 13px/var(--edge) 'Segoe UI',sans-serif;letter-spacing:.25px;color:var(--sub);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .frame .leaf.before strong{transform:rotate(180deg)}
+ .frame .leaf .lens:after{display:none}
+ #prev{right:calc(50% + min(45vw,695px))}
+ #next{left:calc(50% + min(45vw,695px))}
+ article{--pic:clamp(166px,31svh,342px)}
+}
+@media(min-width:761px) and (max-width:1140px){
+ section{width:48vw}
+ .frame{--side:13vw;--edge:2.15vw;height:clamp(420px,calc(100svh - 185px),765px)}
+ .frame .wing:not(.leaf) .copy{padding:18px 7px}
+ .frame .leaf strong{font-size:11px}
+}
+@media(max-width:760px){
+ body{background:var(--bg)}
+ main{display:block;min-height:0;height:100dvh;padding:0;overflow:hidden;background:rgb(var(--glass)/.96)}
+ header{top:0;left:0;right:0;padding:6px 13px 0;background:#030e1cf5;gap:0;z-index:12}
+ #clear{top:10px;right:13px;z-index:13}
+ #categories{height:40px;gap:19px}
+ #categories button{font-size:13px;padding:9px 2px}
+ section{width:100%;height:100%;display:flex;flex-direction:column;padding-top:88px}
+ .frame{flex:1;min-height:0;height:auto;width:100%}
+ #story,article.ghost{--pic:clamp(154px,39dvh,440px);border:0;border-radius:0;box-shadow:none;background:linear-gradient(165deg,#14609923,transparent 65%),rgb(var(--glass));backdrop-filter:none}
+ #story:after,article.ghost:after,.lens:has(.loaded):after{display:none}
+ article .cover{filter:saturate(1.18) contrast(1.04);mask:linear-gradient(#000 75%,#000b 91%,transparent)}
+ article .lens:has(img)+.copy{margin-top:-18px}
+ article .copy{padding:17px 19px 10px}
+ .copy .tag,.copy .age{font-size:13px;color:var(--glow)}
+ .copy h1{font-size:clamp(24px,6.9vw,34px);line-height:1.11;margin:10px 0;letter-spacing:-.034em;text-wrap:pretty}
+ .copy .time{font-size:11.5px}
+ article .copy p{font-size:17px;line-height:1.48;margin-top:12px}
+ article .controls{margin:0 18px;padding:3px 0;gap:12px}
+ .controls a{font-size:14px}
+ .controls button{width:40px;height:40px}
+ .foot{width:100%;max-width:none;min-height:53px;background:#040f20;border-radius:0;margin:0;padding:4px 45px max(5px,env(safe-area-inset-bottom));gap:0 10px;justify-content:center;flex:none;backdrop-filter:none;border-top:1px solid var(--line)}
+ #prev,#next{position:absolute;top:calc(100% + 3px);bottom:auto;transform:none;width:43px;height:46px}
+ #prev{left:0;right:auto}#next{right:0;left:auto}
+ #browse,#play{font-size:13px;padding:4px}
+ #status{font-size:10px}
+ #find{padding:4px 12px}
+ #find input{margin-bottom:0}
+ .clear #scene{z-index:0}
+ .clear main{visibility:hidden}
+}
+@media(max-width:760px) and (max-height:710px){
+ #story,article.ghost{--pic:29dvh}
+ .copy h1{font-size:23px}
+ article .copy p{font-size:16px}
+}
+@media(max-width:760px) and (max-height:510px){
+ #story,article.ghost{--pic:0px}
+ article .lens{display:none}
+ article .lens:has(img)+.copy{margin-top:0}
+}
+</style></head><body><div id="scene" aria-hidden="true"><canvas></canvas></div><header><button id="openList" popovertarget="drawer" title="Headlines, weather and time" aria-label="Headlines, weather and time"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="home" title="For you"><i>60</i>Smart</button><nav id="categories" aria-label="News categories"></nav><div class="tools"><button id="search" aria-label="Search" title="Search"></button><button id="motion" aria-label="Pause space" title="Pause space"></button></div></header><button id="clear" title="View space" aria-label="View space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg><span hidden>View space</span></button><main><section><div id="find" hidden><input type="search" aria-label="Search" placeholder="Search this feed"></div><div class="frame"><button id="prev" title="Previous story" aria-label="Previous story"></button><article id="story" aria-live="polite">Loading stories…</article><button id="next" title="Next story" aria-label="Next story"></button></div><div class="rail" aria-hidden="true"><b></b></div><div class="foot"><button popovertarget="menu" id="browse"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h14M2 18h18"/></svg><span id="heading">For you</span></button><button id="play" aria-pressed="false" title="Start slideshow"></button><span id="position"></span><button id="new" hidden></button><span id="status">Checking feeds…</span></div></section><nav id="menu" popover><div class="row"><button id="prefs"></button><button id="theme" aria-label="Switch theme"></button><button popovertarget="menu" aria-label="Close menu">✕</button></div><button id="installEntry" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg><span><b id="entryLabel">Install 60Smart</b><small id="entryNote"></small></span><span class="spacer"></span>›</button><div id="views"></div><div id="topics"></div><label>Slideshow interval<select id="speed"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Glass opacity<input id="glass" type="range" min="35" max="96"></label></nav></main><aside id="drawer" popover><div class="row"><select id="city" aria-label="Forecast city"></select><span class="spacer"></span><button id="closeList" popovertarget="drawer" aria-label="Close list">✕</button></div><div class="row"><time id="clock"></time><span id="today"></span></div><div id="weather"></div><div class="row listTitle"><h2 id="listTitle">Headlines</h2><span class="spacer"></span><span id="count"></span></div><div id="queue"></div></aside><dialog><form method="dialog"><div class="row"><h2>Choose your interests</h2><span class="spacer"></span
           ><button id="close" aria-label="Cancel" value="cancel"></button></div><p>
           For you shows the topics you select. Leave all unselected to see
           everything.
@@ -646,21 +723,6 @@ play.onclick=()=>{togglePlay(!playing);if(playing)toast('Slideshow · '+speed.va
 speed.onchange=()=>{save('interval',speed.value);scheduleFlip()}
 document.addEventListener('visibilitychange',scheduleFlip)
 togglePlay(false)
-function upcoming(){
- const strip=$('#strip')
- strip.replaceChildren()
- $('#upcoming').hidden=list.length<2
- play.disabled=list.length<2
- if(playing&&list.length<2)togglePlay(false)
- for(let k=1;k<=Math.min(4,list.length-1);k++){
- const item=list[(pos+k)%list.length],b=document.createElement('button')
- b.innerHTML=pic(item,'thumb')+'<div><em>'+esc(item.topic)+'</em><span>'+esc(item.title)+'</span></div>'
- b.title=item.title
- b.onclick=()=>move(k)
- strip.append(b)
- }
- scheduleFlip()
-}
 function render() {
   const q = $("input").value.toLowerCase().trim();
   list = (
@@ -682,21 +744,14 @@ function render() {
   document
     .querySelectorAll("[data-view]")
     .forEach((b) => b.classList.toggle("active", b.dataset.view === view));
-  upcoming(); $("#heading").textContent = view;
+  play.disabled=list.length<2; if(playing&&list.length<2)togglePlay(false);scheduleFlip(); $("#heading").textContent = view;
   const active=$("#categories .active")
   if(active)$("#categories").scrollLeft=active.offsetLeft-$("#categories").clientWidth/2+active.offsetWidth/2;
   $("#position").textContent = list.length ? pos + 1 + " / " + list.length : "";
   $("#prev").disabled = list.length<2;
   $("#next").disabled = list.length<2;
   document.querySelector('.rail b').style.left=((pos+.5)/Math.max(1,list.length)*100)+'%'
-  for(const dir of [-1,1]){
-    const el=dir<0?$('.before'):$('.after')
-    const a=list[(pos+dir+list.length)%list.length]
-    el.hidden=list.length<2 || (list.length===2 && dir<0)
-    if(el.hidden)continue
-    el.innerHTML='<div class="lens">'+pic(a,'cover')+'</div><div class="copy"><div class="meta">'+esc(a.topic)+' · '+age(a.time)+'</div><strong>'+esc(a.title)+'</strong><div class="byline">'+esc(a.source)+'</div></div>'
-    el.onclick=()=>move(dir)
-  }
+  stackSheets();
   const i = list[pos],
     box = $("#story");
   if($("#drawer").matches(":popover-open")) fillDrawer();
@@ -766,40 +821,58 @@ function render() {
   };
 }
 
-function move(d) {
-  $("#menu").hidePopover()
-  if(list.length<2 || !d) return
-  const dir=Math.sign(d), front=$('#story'), arriving=dir>0?$('.after'):$('.before'), leaving=dir>0?$('.before'):$('.after')
-  const animate=!matchMedia('(prefers-reduced-motion:reduce)').matches && list.length>2
-  document.querySelectorAll('.ghost').forEach(el=>el.remove())
-  for(const el of [front,arriving,leaving])el.getAnimations().forEach(a=>a.cancel())
-  const from=getComputedStyle(arriving).transform,to=getComputedStyle(leaving).transform
-  function clone(card){
-    const g=card.cloneNode(true)
-    g.classList.add('ghost')
-    g.removeAttribute('id')
-    g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'))
-    g.inert=true
-    g.setAttribute('aria-hidden','true')
-    $('.frame').append(g)
-    return g
+const pocket=matchMedia('(max-width:760px)')
+function stackSheets(){
+  document.querySelectorAll('.frame .wing').forEach(el=>el.remove())
+  if(pocket.matches)return
+  for(const dir of [-1,1]){
+    const depth=Math.min(4,dir<0?Math.floor((list.length-1)/2):Math.floor(list.length/2))
+    for(let k=depth;k>=1;k--){
+      const step=k*dir, item=list[(pos+step+list.length)%list.length]
+      const el=document.createElement('button')
+      el.className='wing '+(dir<0?'before':'after')+(k>1?' leaf':'')
+      el.style.setProperty('--layer',k-1)
+      el.dataset.step=step
+      el.title=item.title
+      el.setAttribute('aria-label',(dir<0?'Back ':'Forward ')+k+' · '+item.title)
+      el.innerHTML='<div class="lens">'+pic(item,'cover')+'</div><div class="copy"><div class="meta">'+esc(item.topic)+' · '+age(item.time)+'</div><strong>'+esc(item.title)+'</strong><div class="byline">'+esc(item.source)+'</div></div>'
+      el.onclick=()=>move(step)
+      $('.frame').append(el)
+    }
   }
-  if(animate){
-    const old=clone(front),side=clone(leaving)
+}
+pocket.addEventListener('change',stackSheets)
+function move(d){
+  $('#menu').hidePopover()
+  if(list.length<2||!d)return
+  const front=$('#story'), dir=Math.sign(d)
+  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.querySelectorAll('.ghost').forEach(el=>el.remove())
+  front.getAnimations().forEach(a=>a.cancel())
+  const timing={duration:pocket.matches?435:710,easing:'cubic-bezier(.25,.65,.23,1)',fill:'both'}
+  if(motion){
+    const old=front.cloneNode(true)
+    old.removeAttribute('id')
+    old.classList.add('ghost')
+    old.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
+    old.inert=true
+    old.setAttribute('aria-hidden','true')
+    $('.frame').append(old)
     old.querySelector('.copy').scrollTop=front.querySelector('.copy').scrollTop
-    const opts={duration:820,easing:'cubic-bezier(.38,.02,.19,1)',fill:'both'}
-    old.animate([{transform:'none',opacity:1},{transform:to,opacity:0}],opts).onfinish=()=>old.remove()
-    side.animate([{opacity:.56},{opacity:0,transform:'translate3d('+(-dir*118)+'%,0,-580px) rotateY('+(dir*48)+'deg)'}],opts).onfinish=()=>side.remove()
+    old.style.transformOrigin=dir>0?'left center':'right center'
+    const anim=old.animate([{transform:'rotateY(0)',opacity:1},{transform:'rotateY('+(-dir*54)+'deg)',opacity:.92,offset:.52},{transform:'rotateY('+(-dir*106)+'deg)',opacity:0}],timing)
+    anim.onfinish=()=>old.remove()
   }
   pos=(pos+d+list.length)%list.length
   render()
-  if(animate){
-    const opts={duration:820,easing:'cubic-bezier(.38,.02,.19,1)'}
-    front.animate([{transform:from,opacity:.56},{transform:'none',opacity:1}],opts)
-    leaving.animate([{transform:'none',opacity:0},{transform:to,opacity:.58}],opts)
-    arriving.animate([{transform:'translate3d('+(dir*118)+'%,0,-580px) rotateY('+(-dir*48)+'deg)',opacity:0},{transform:from,opacity:.58}],opts)
+  if(!motion)return
+  front.animate([{transform:'translateX('+(dir*13)+'%) rotateY('+(dir*14)+'deg)',opacity:.5},{transform:'none',opacity:1}],{...timing,fill:'none'})
+  for(const el of document.querySelectorAll('.frame .wing')){
+    const to=getComputedStyle(el).transform
+    el.animate([{transform:'translateX('+dir*2.1+'vw) '+to,filter:'brightness(.56)'},{transform:'translateX(0vw) '+to,filter:'brightness(1)'}],{...timing,fill:'none',delay:Math.abs(+el.dataset.step)*24})
   }
 }
+
 $("#prev").onclick = () => move(-1);
 $("#next").onclick = () => move(1);
 document.onkeydown = (e) => {
