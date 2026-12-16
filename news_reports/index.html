@@ -480,12 +480,23 @@ body:has(#new:not([hidden])) #openList:after{content:'';position:absolute;width:
 }
 @keyframes installRise{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){#installInfo[open]{animation:none}}
+#androidPackage{margin:18px 0 12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+#androidPackage p{margin:9px 0;color:var(--sub);line-height:1.45}
+#androidPackage a{text-decoration:none}
+#androidPackage code{overflow-wrap:anywhere;display:block;user-select:all;margin:8px 0}
+#androidPackage summary{color:var(--glow);font-size:14px;cursor:pointer}
+#androidPackage:not([hidden])~#nativeInstall{background:transparent;color:var(--glow);border:1px solid var(--line)}
 </style></head><body><div id="scene" aria-hidden="true"><canvas></canvas></div><header><button id="openList" popovertarget="drawer" title="Headlines, weather and time" aria-label="Headlines, weather and time"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="home" popovertarget="menu" aria-label="60Smart – For you and settings" title="For you and settings"><i>60</i>Smart</button><nav id="categories" aria-label="News categories"></nav><div class="tools"><button id="search" aria-label="Search" title="Search"></button><button id="play" aria-pressed="false" title="Start slideshow"></button><button id="motion" aria-label="Pause space" title="Pause space"></button></div></header><button id="clear" title="View space" aria-label="View space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg><span hidden>View space</span></button><main><section><div id="find" hidden><input type="search" aria-label="Search" placeholder="Search this feed"></div><div class="frame"><button id="prev" title="Previous story" aria-label="Previous story"></button><article id="story" aria-live="polite">Loading stories…</article><button id="next" title="Next story" aria-label="Next story"></button></div><div class="rail" aria-hidden="true"><b></b></div></section><nav id="menu" popover><div class="row"><button id="prefs"></button><button id="theme" aria-label="Switch theme"></button><button popovertarget="menu" aria-label="Close menu">✕</button></div><button id="installEntry" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg><span><b id="entryLabel">Install 60Smart</b><small id="entryNote"></small></span><span class="spacer"></span>›</button><div id="views"></div><div id="topics"></div><label>Slideshow interval<select id="speed"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Glass opacity<input id="glass" type="range" min="35" max="96"></label></nav></main><aside id="drawer" popover><div class="row"><select id="city" aria-label="Forecast city"></select><span class="spacer"></span><button id="closeList" popovertarget="drawer" aria-label="Close list">✕</button></div><div class="row"><time id="clock"></time><span id="today"></span></div><div id="weather"></div><div class="row listTitle"><h2 id="listTitle">Headlines</h2><span class="spacer"></span><span id="count"></span></div><div class="row feedInfo"><span id="position"></span><button id="new" hidden></button><span id="status">Checking feeds…</span></div><div id="queue"></div></aside><dialog><form method="dialog"><div class="row"><h2>Choose your interests</h2><span class="spacer"></span
           ><button id="close" aria-label="Cancel" value="cancel"></button></div><p>
           For you shows the topics you select. Leave all unselected to see
           everything.
         </p><div id="choices"></div><p>Preferences and saved stories stay in this browser.</p><button class="primary" value="ok">Apply interests</button></form></dialog><dialog id="installInfo" aria-labelledby="installTitle"><div class="row"><img width="52" height="52" alt="" src="./icon-192.png"><div><h2 id="installTitle">Install 60Smart</h2><div class="origin">khwajai.co.uk</div></div><button id="dismissInstall" aria-label="Close installation details">✕</button></div>
-<div id="steps"></div>
+<div id="androidPackage" hidden>
+<a class="primary" download="60Smart.apk" href="./60Smart.apk">Download Android APK ↓</a>
+<p>60Smart 1.0 · Android 10+ · 140 KB</p>
+<p>Open <b>60Smart.apk</b> in Downloads and choose <b>Install</b>. Keep Play Protect on. Only install files you trust.</p>
+<details><summary>Verify APK · SHA-256</summary><code>0cf81bb4b3eabd018a770ebd8533544e4e4a788708cf0f7f91e53bb688651c7f</code></details>
+</div><div id="steps"></div>
 <button hidden class="primary" id="nativeInstall">Install on this device</button>
 <a hidden class="primary" id="direct" href="./#install" target="_blank" rel="noopener">Open 60Smart to install ↗</a>
 <button hidden class="primary" id="reloadApp">Refresh app</button>
@@ -493,7 +504,7 @@ body:has(#new:not([hidden])) #openList:after{content:'';position:absolute;width:
 <a hidden id="shortcut" href="data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Cmeta%20http-equiv%3D%22refresh%22%20content%3D%220%3B%20url%3Dhttps%3A%2F%2Fkhwajai.co.uk%2Fnews_reports%2F%22%3E%3Ctitle%3E60Smart%3C%2Ftitle%3E%3Ca%20href%3D%22https%3A%2F%2Fkhwajai.co.uk%2Fnews_reports%2F%22%3EOpen%2060Smart%20News%3C%2Fa%3E" download="60Smart.html">Download desktop shortcut ↓</a>
 <button id="copyInstall" aria-live="polite">Copy install link</button>
 <input id="installURL" hidden readonly aria-label="Install link">
-<p class="updateNote" id="installNote">Install directly from this site. No APK or configuration profile is needed. Open online for updates.</p></dialog><div id="toast" role="status"></div><script>// Static hosting uses the same browser RSS service as the original launcher.
+<p class="updateNote" id="installNote">Reopen online for news and design updates.</p></dialog><div id="toast" role="status"></div><script>// Static hosting uses the same browser RSS service as the original launcher.
 window.staticFeed=async function(){
  const feeds=Object.entries({World:'world',UK:'uk',Business:'business',Technology:'technology',Science:'science_and_environment',Health:'health',Culture:'entertainment_and_arts',Sport:'../sport'}).map(([topic,path])=>[topic,'BBC',new URL(path+'/rss.xml','https://feeds.bbci.co.uk/news/').href])
  for(const topic of ['World','Business','Technology','Science','Sport','Culture'])feeds.push([topic,'The Guardian','https://www.theguardian.com/'+topic.toLowerCase()+'/rss'])
@@ -1126,8 +1137,9 @@ const android=/Android/.test(navigator.userAgent)
 const desktop=!ios&&!android
 const embedded=window!==window.top
 const standalone=matchMedia('(display-mode: standalone)')
-let deferred,installed=!!(standalone.matches||navigator.standalone)
-const inApp=()=>standalone.matches||!!navigator.standalone
+const apkReader=/SixtySmartAndroid\//.test(navigator.userAgent)
+const inApp=()=>apkReader||standalone.matches||!!navigator.standalone
+let deferred,installed=inApp()
 let accepted=false
 const findIcon='<p>Chrome accepted the request. Android may take a moment to finish.</p><ol><li>Swipe up on your Home screen to open <b>All apps</b>.</li><li>Search for <b>60Smart</b>. Look for the blue 60 icon shown above.</li><li>Hold the icon and drag it onto your Home screen.</li></ol><p>Still missing? Check <b>Settings → Apps</b> for 60Smart News. If it’s absent, check Chrome’s menu for an install option.</p>'
 function confirmRequest(){
@@ -1148,6 +1160,7 @@ copy.onclick=async()=>{
 }
 
 function sync(){
+ get('androidPackage').hidden=ios||apkReader||accepted
  get('entryLabel').textContent=installed?'App & updates':desktop?'Install 60Smart':ios?'Add to Home Screen':'Install 60Smart'
  get('entryNote').textContent=installed?'Check for design updates':desktop?'Computer or mobile phone':ios?'iPhone & iPad · Safari':deferred?'Use the browser install prompt':'Android · Chrome'
  native.hidden=installed||!deferred||embedded
@@ -1158,7 +1171,15 @@ function sync(){
  copy.hidden=installed
  get('installNote').textContent=installed?'Reopen online to get the latest design and news.':'Install directly from khwajai.co.uk. No APK or configuration profile is needed. Reopen online for updates.'
  guide.innerHTML=installed?'You’re using the installed app.':embedded?'Open 60Smart in a separate tab to continue.':deferred?'Add the news reader to this device using your browser’s install prompt.':ios?iosSteps:android?androidSteps:'Use the install icon or Apps menu in Chrome or Edge. In Safari on Mac, choose File → Add to Dock.'
- native.textContent=android?'Install on Android':'Install on this device'
+ native.textContent=android?'Install web app with Chrome':'Install on this device'
+ if(!get('androidPackage').hidden){
+  get('installNote').textContent='News and design updates load online. New APK versions require a separate installation.'
+  if(android&&!installed){
+   get('entryNote').textContent='Download APK or install the web app'
+   if(!embedded)guide.innerHTML=deferred?'Prefer the web app? Use Chrome’s installer below.':'<b>Web app alternative</b><br>'+androidSteps
+  }
+ }
+ if(apkReader)guide.textContent='60Smart for Android · Version 1.0. News and design updates load online.'
  get('reloadApp').hidden=!inApp()
  if(!inApp()&&(accepted||installed)){
   native.hidden=true
@@ -1178,10 +1199,7 @@ function open(){
  sync()
  if(!detail.open)detail.showModal();detail.scrollTop=0
 }
-entry.onclick=()=>{
- if(android&&deferred&&!installed&&!embedded){open();requestInstall()}
- else open()
-}
+entry.onclick=open
 get('dismissInstall').onclick=()=>detail.close()
 detail.onclose=()=>{copy.textContent='Copy install link';get('installURL').hidden=true;if(location.hash==='#install')history.replaceState(null,'',location.pathname+location.search)}
 get('reloadApp').onclick=()=>location.reload()
@@ -1210,7 +1228,7 @@ native.onclick=requestInstall
 sync()
 if(location.hash==='#install')open()
 window.addEventListener('hashchange',()=>{if(location.hash==='#install')open()})
-if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:'){
+if(!apkReader && 'serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:'){
  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 }
 })()
