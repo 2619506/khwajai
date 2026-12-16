@@ -1,0 +1,15 @@
+{
+  "id":"./",
+  "start_url":"./",
+  "scope":"./",
+  "name":"60Smart News",
+  "short_name":"60Smart",
+  "description":"Browse fresh news by topic, save stories and follow your personal news slideshow.",
+  "display":"standalone",
+  "background_color":"#040d1c",
+  "theme_color":"#040d1c",
+  "icons":[
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

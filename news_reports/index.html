@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>60Smart • KhwajAI</title><style>*{box-sizing:border-box}
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#040d1c"><meta name="apple-mobile-web-app-capable" content="yes"><title>60Smart • KhwajAI</title><style>*{box-sizing:border-box}
 :root{--ink:#021d31;--sub:#173653;--glow:#064b6a;--glass:225 246 255;--line:#1d60885c;--bg:#e3f6ff;--alpha:.57}
 .dark{--ink:#f7fbff;--sub:#bdd3eb;--glow:#89ecff;--glass:3 15 34;--line:#aee7ff55;--bg:#091932;color-scheme:dark}
 body{margin:0;font:15px/1.45 'Segoe UI',Arial,sans-serif;color:var(--ink);background:#020616}
@@ -324,11 +324,28 @@ section{width:min(90vw,480px)}
 article,.wing{--pic:clamp(115px,22svh,210px)}
 }
 @media(max-width:370px){#play span{display:none}}
-</style></head><body><div id="scene" aria-hidden="true"><canvas></canvas></div><header><button id="openList" popovertarget="drawer" title="Headlines, weather and time" aria-label="Headlines, weather and time"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="home" title="For you"><i>60</i>Smart</button><nav id="categories" aria-label="News categories"></nav><div class="tools"><button id="search" aria-label="Search" title="Search"></button><button id="motion" aria-label="Pause space" title="Pause space"></button></div></header><button id="clear" title="View space" aria-label="View space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg><span hidden>View space</span></button><main><section><div id="find" hidden><input type="search" aria-label="Search" placeholder="Search this feed"></div><div class="frame"><button id="prev" title="Previous story" aria-label="Previous story"></button><button class="wing before" hidden></button><button class="wing after" hidden></button><article id="story" aria-live="polite">Loading stories…</article><button id="next" title="Next story" aria-label="Next story"></button></div><div class="rail" aria-hidden="true"><b></b></div><div class="foot"><button popovertarget="menu" id="browse"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h14M2 18h18"/></svg><span id="heading">For you</span></button><button id="play" aria-pressed="false" title="Start slideshow"></button><span id="position"></span><button id="new" hidden></button><span id="status">Checking feeds…</span></div><div id="upcoming"><b>Up next</b><div id="strip"></div></div></section><nav id="menu" popover><div class="row"><button id="prefs"></button><button id="theme" aria-label="Switch theme"></button><button popovertarget="menu" aria-label="Close menu">✕</button></div><div id="views"></div><div id="topics"></div><label>Slideshow interval<select id="speed"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Glass opacity<input id="glass" type="range" min="35" max="96"></label></nav></main><aside id="drawer" popover><div class="row"><select id="city" aria-label="Forecast city"></select><span class="spacer"></span><button id="closeList" popovertarget="drawer" aria-label="Close list">✕</button></div><div class="row"><time id="clock"></time><span id="today"></span></div><div id="weather"></div><div class="row listTitle"><h2 id="listTitle">Headlines</h2><span class="spacer"></span><span id="count"></span></div><div id="queue"></div></aside><dialog><form method="dialog"><div class="row"><h2>Choose your interests</h2><span class="spacer"></span
+#installEntry{width:100%;padding:12px 15px;background:#3fc2fd14;box-shadow:inset 0 0 0 1px #55d4ff40;border-radius:12px;text-align:left;color:var(--glow);margin:12px 0 0;gap:13px}
+#installEntry small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+#installInfo img{border-radius:12px}#dismissInstall{margin-left:auto}
+#installInfo .primary{width:100%;background:#67defe;color:#031529;border-radius:9px;font-weight:650}
+#mobileQR{display:flex;align-items:center;gap:14px;border-block:1px solid var(--line);margin:16px 0;padding:14px 0}
+#mobileQR p,#installInfo .updateNote{font-size:13px;color:var(--sub);margin:6px 0}
+#shortcut{color:var(--glow);font-size:14px;padding:5px 0 12px}
+#installInfo{padding:24px}
+#menu{max-height:88svh}
+#installInfo::backdrop{backdrop-filter:blur(7px);background:#02081ab3}
+@media(display-mode:standalone){main{padding-bottom:max(14px,env(safe-area-inset-bottom))}}</style></head><body><div id="scene" aria-hidden="true"><canvas></canvas></div><header><button id="openList" popovertarget="drawer" title="Headlines, weather and time" aria-label="Headlines, weather and time"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="home" title="For you"><i>60</i>Smart</button><nav id="categories" aria-label="News categories"></nav><div class="tools"><button id="search" aria-label="Search" title="Search"></button><button id="motion" aria-label="Pause space" title="Pause space"></button></div></header><button id="clear" title="View space" aria-label="View space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg><span hidden>View space</span></button><main><section><div id="find" hidden><input type="search" aria-label="Search" placeholder="Search this feed"></div><div class="frame"><button id="prev" title="Previous story" aria-label="Previous story"></button><button class="wing before" hidden></button><button class="wing after" hidden></button><article id="story" aria-live="polite">Loading stories…</article><button id="next" title="Next story" aria-label="Next story"></button></div><div class="rail" aria-hidden="true"><b></b></div><div class="foot"><button popovertarget="menu" id="browse"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h14M2 18h18"/></svg><span id="heading">For you</span></button><button id="play" aria-pressed="false" title="Start slideshow"></button><span id="position"></span><button id="new" hidden></button><span id="status">Checking feeds…</span></div><div id="upcoming"><b>Up next</b><div id="strip"></div></div></section><nav id="menu" popover><div class="row"><button id="prefs"></button><button id="theme" aria-label="Switch theme"></button><button popovertarget="menu" aria-label="Close menu">✕</button></div><button id="installEntry" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg><span><b id="entryLabel">Install 60Smart</b><small id="entryNote"></small></span><span class="spacer"></span>›</button><div id="views"></div><div id="topics"></div><label>Slideshow interval<select id="speed"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Glass opacity<input id="glass" type="range" min="35" max="96"></label></nav></main><aside id="drawer" popover><div class="row"><select id="city" aria-label="Forecast city"></select><span class="spacer"></span><button id="closeList" popovertarget="drawer" aria-label="Close list">✕</button></div><div class="row"><time id="clock"></time><span id="today"></span></div><div id="weather"></div><div class="row listTitle"><h2 id="listTitle">Headlines</h2><span class="spacer"></span><span id="count"></span></div><div id="queue"></div></aside><dialog><form method="dialog"><div class="row"><h2>Choose your interests</h2><span class="spacer"></span
           ><button id="close" aria-label="Cancel" value="cancel"></button></div><p>
           For you shows the topics you select. Leave all unselected to see
           everything.
-        </p><div id="choices"></div><p>Preferences and saved stories stay in this browser.</p><button class="primary" value="ok">Apply interests</button></form></dialog><div id="toast" role="status"></div><script>// Static hosting uses the same browser RSS service as the original launcher.
+        </p><div id="choices"></div><p>Preferences and saved stories stay in this browser.</p><button class="primary" value="ok">Apply interests</button></form></dialog><dialog id="installInfo" aria-labelledby="installTitle"><div class="row"><img width="52" height="52" alt="" src="./icon-192.png"><h2 id="installTitle">Install 60Smart</h2><button id="dismissInstall" aria-label="Close installation details">✕</button></div>
+<p id="steps"></p>
+<button hidden class="primary" id="nativeInstall">Install on this device</button>
+<a hidden class="primary" id="direct" href="./#install" target="_blank" rel="noopener">Open 60Smart to install ↗</a>
+<button hidden class="primary" id="reloadApp">Refresh app</button>
+<div hidden id="mobileQR"><img alt="Scan to install 60Smart on your phone" src="data:image/png;base64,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" width="114" height="114"><div><b>Get the mobile app</b><p>Scan with your phone’s camera to open the installation steps.</p></div></div>
+<a hidden id="shortcut" href="data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Cmeta%20http-equiv%3D%22refresh%22%20content%3D%220%3B%20url%3Dhttps%3A%2F%2Fkhwajai.co.uk%2Fnews_reports%2F%22%3E%3Ctitle%3E60Smart%3C%2Ftitle%3E%3Ca%20href%3D%22https%3A%2F%2Fkhwajai.co.uk%2Fnews_reports%2F%22%3EOpen%2060Smart%20News%3C%2Fa%3E" download="60Smart.html">Download desktop shortcut ↓</a>
+<p class="updateNote">Open online to get the latest design and stories. No reinstall needed.</p></dialog><div id="toast" role="status"></div><script>// Static hosting uses the same browser RSS service as the original launcher.
 window.staticFeed=async function(){
  const feeds=Object.entries({World:'world',UK:'uk',Business:'business',Technology:'technology',Science:'science_and_environment',Health:'health',Culture:'entertainment_and_arts',Sport:'../sport'}).map(([topic,path])=>[topic,'BBC',new URL(path+'/rss.xml','https://feeds.bbci.co.uk/news/').href])
  for(const topic of ['World','Business','Technology','Science','Sport','Culture'])feeds.push([topic,'The Guardian','https://www.theguardian.com/'+topic.toLowerCase()+'/rss'])
@@ -786,7 +803,7 @@ function move(d) {
 $("#prev").onclick = () => move(-1);
 $("#next").onclick = () => move(1);
 document.onkeydown = (e) => {
-  if ($("#drawer").matches(":popover-open") || document.querySelector("#menu").matches(":popover-open") || document.body.classList.contains("clear") || $("dialog").open || e.target.tagName === "INPUT") return;
+  if ($("#drawer").matches(":popover-open") || document.querySelector("#menu").matches(":popover-open") || document.body.classList.contains("clear") || document.querySelector("dialog[open]") || e.target.tagName === "INPUT") return;
   if (["ArrowDown", "ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)) {
     e.preventDefault();
     move(["ArrowDown","ArrowRight"].includes(e.key) ? 1 : -1);
@@ -951,6 +968,54 @@ setInterval(()=>{if(drawer.matches(':popover-open'))getWeather()},900000)
 
 
 
+</script><script>(()=>{
+const get=id=>document.getElementById(id)
+const detail=get('installInfo'),native=get('nativeInstall'),guide=get('steps'),entry=get('installEntry')
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const android=/Android/.test(navigator.userAgent)
+const desktop=!ios&&!android
+const embedded=window!==window.top
+const standalone=matchMedia('(display-mode: standalone)')
+let deferred,installed=standalone.matches||navigator.standalone
+function sync(){
+ get('entryLabel').textContent=installed?'App & updates':desktop?'Install 60Smart':'Install mobile app'
+ get('entryNote').textContent=installed?'Check for design updates':desktop?'Computer or mobile phone':'Add 60Smart to your home screen'
+ native.hidden=installed||!deferred||embedded
+ get('direct').hidden=!embedded
+ get('mobileQR').hidden=!desktop
+ get('shortcut').hidden=!desktop||installed||embedded
+ get('installTitle').textContent=installed?'60Smart News':'Install 60Smart'
+ guide.textContent=installed?'You’re using the installed app.':embedded?'Open the reader in its own tab to install it.':deferred?'Install the web app on this device.':ios?'In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.':android?'In Chrome, tap ⋮, then Add to Home screen and Install.':'In Chrome or Edge, use the install icon in the address bar or the browser’s Apps menu. On Mac, use Safari’s File → Add to Dock.'
+ get('reloadApp').hidden=!installed
+}
+function open(){
+ get('menu').hidePopover()
+ sync()
+ if(!detail.open)detail.showModal()
+}
+entry.onclick=open
+get('dismissInstall').onclick=()=>detail.close()
+detail.onclose=()=>{if(location.hash==='#install')history.replaceState(null,'',location.pathname+location.search)}
+get('reloadApp').onclick=()=>location.reload()
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault()
+ deferred=event
+ sync()
+})
+window.addEventListener('appinstalled',()=>{installed=true;deferred=null;sync()})
+native.onclick=async()=>{
+ const event=deferred
+ if(!event)return
+ deferred=null
+ try{await event.prompt();if((await event.userChoice).outcome==='accepted')installed=true}finally{sync()}
+}
+sync()
+if(location.hash==='#install')open()
+window.addEventListener('hashchange',()=>{if(location.hash==='#install')open()})
+if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+}
+})()
 </script></body></html>
 <!--ISC License
 
