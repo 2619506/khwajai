@@ -14,13 +14,13 @@ header button{pointer-events:auto}
 i{color:#80efff;font-size:28px}
 .tools,.row,.controls{display:flex;align-items:center;gap:16px}
 .tools{margin-right:64px;gap:23px}
-#clear{position:fixed;top:28px;right:4%;z-index:4}
-#clear,.tools button,#prev,#next,.controls button{position:relative;isolation:isolate;width:42px;height:42px;padding:0;color:#e9fbff;background:transparent}
-#clear{position:fixed}
+
+.tools button,#prev,#next,.controls button{position:relative;isolation:isolate;width:42px;height:42px;padding:0;color:#e9fbff;background:transparent}
+
 button:disabled{opacity:.35;cursor:default}
 header,main{transition:opacity .4s}
-.clear header,.clear main{opacity:0;pointer-events:none}
-.clear{overflow:hidden}
+
+
 main{min-height:100svh;display:grid;place-items:center;padding:96px 0 35px}
 section{width:min(640px,61vw);min-width:0}
 .frame{position:relative}
@@ -66,11 +66,11 @@ dialog p{font-size:14px}
 .primary,.active{background:#51cfff25;color:var(--glow)}
 #toast:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:10px;background:var(--bg)}
 @media(max-width:760px){
-header,#clear{top:17px}
+header{top:17px}
 #home{font-size:16px}
 i{font-size:21px}
 .tools{gap:15px;margin-right:49px}
-.tools button,#clear{width:34px;height:34px}
+.tools button{width:34px;height:34px}
 main{padding:86px 0 24px}
 section{width:92vw}
 .cover{height:26svh}
@@ -184,7 +184,7 @@ h1{font-size:clamp(23px,6vw,30px)}
 
 /* Navigation and carousel */
 header{top:18px;gap:10px;left:2.8%;right:2.8%;pointer-events:auto}
-#clear{top:18px;right:2.8%}
+
 #home{margin-right:auto}
 #openList{width:40px;height:42px}
 #categories{min-width:0;display:flex;position:relative;gap:clamp(8px,1.35vw,28px);overflow-x:auto;scrollbar-width:none;margin:auto;align-items:center;pointer-events:auto}
@@ -193,9 +193,9 @@ header{top:18px;gap:10px;left:2.8%;right:2.8%;pointer-events:auto}
 #categories button.active,#categories button:hover{color:#72dbff;text-shadow:0 0 10px #009dff}
 #categories .active:after{content:'';height:2px;position:absolute;bottom:4px;left:8%;right:8%;background:#52d3ff;box-shadow:0 0 10px #049cff}
 .tools{margin-left:auto;margin-right:50px;gap:8px}
-:is(#clear,#openList,.tools button,#prev,#next,.controls button,#browse,#closeList){color:#69d8ff;background:none}
-:is(#clear,#openList,.tools button,#prev,#next,.controls button,#browse,.controls a) svg{filter:drop-shadow(0 0 3px #009cff) drop-shadow(0 0 9px #0084ff99);transition:filter .25s}
-:is(#clear,#openList,.tools button,#prev,#next,.controls button,#browse):hover svg{filter:drop-shadow(0 0 4px #00adff) drop-shadow(0 0 12px #00adff);color:#c7faff}
+:is(#openList,.tools button,#prev,#next,.controls button,#browse,#closeList){color:#69d8ff;background:none}
+:is(#openList,.tools button,#prev,#next,.controls button,#browse,.controls a) svg{filter:drop-shadow(0 0 3px #009cff) drop-shadow(0 0 9px #0084ff99);transition:filter .25s}
+:is(#openList,.tools button,#prev,#next,.controls button,#browse):hover svg{filter:drop-shadow(0 0 4px #00adff) drop-shadow(0 0 12px #00adff);color:#c7faff}
 #openList svg{width:24px;height:24px}
 #prev svg,#next svg{width:39px;height:39px;stroke-width:1.65}
 .rail b{border-radius:100%;transform:none}
@@ -237,7 +237,7 @@ article.ghost{position:absolute;inset:0;z-index:1}
 #queue [aria-current]{background:#5dd7ff16;box-shadow:inset 2px 0 #64dfff}
 @media(max-width:1140px){
 header{flex-wrap:wrap;top:12px;row-gap:4px}
-#clear{top:12px}
+
 #categories{order:5;flex-basis:100%;width:100%;justify-content:safe center;gap:22px}
 main{padding-top:118px}
 .frame{height:clamp(425px,calc(100svh - 225px),630px)}
@@ -249,7 +249,7 @@ header{gap:3px}
 #categories{gap:18px}
 #categories button{font-size:13px}
 .tools{margin-right:41px;gap:5px}
-#clear{top:16px}
+
 main{padding:112px 0 25px}
 .frame{height:clamp(398px,calc(100svh - 222px),620px)}
 article,.wing{--pic:clamp(116px,21svh,185px)}
@@ -263,9 +263,9 @@ article .controls{margin:0 17px;padding:8px 0}
 .lens:has(img){height:var(--pic)}
 .wing .lens:has(img){height:var(--pic)}
 .lens:has(img)+.copy{margin-top:-22px;position:relative}
-#clear{top:24px}
-@media(max-width:1140px){#clear{top:18px}}
-@media(max-width:760px){#clear{top:16px}.lens:has(img)+.copy{margin-top:-10px}}
+
+@media(max-width:1140px){}
+@media(max-width:760px){.lens:has(img)+.copy{margin-top:-10px}}
 article .copy:only-child{display:flex;align-items:center;justify-content:center}
 article .lens:empty+.copy{display:flex;flex-direction:column;justify-content:safe center}
 #drawer .listTitle{flex:none}
@@ -376,7 +376,7 @@ article.ghost{z-index:8;backface-visibility:hidden;pointer-events:none}
  body{background:var(--bg)}
  main{display:block;min-height:0;height:100dvh;padding:0;overflow:hidden;background:rgb(var(--glass)/.96)}
  header{top:0;left:0;right:0;padding:6px 13px 0;background:#030e1cf5;gap:0;z-index:12}
- #clear{top:10px;right:13px;z-index:13}
+
  #categories{height:40px;gap:19px}
  #categories button{font-size:13px;padding:9px 2px}
  section{width:100%;height:100%;display:flex;flex-direction:column;padding-top:88px}
@@ -400,8 +400,8 @@ article.ghost{z-index:8;backface-visibility:hidden;pointer-events:none}
  #status{font-size:10px}
  #find{padding:4px 12px}
  #find input{margin-bottom:0}
- .clear #scene{z-index:0}
- .clear main{visibility:hidden}
+
+
 }
 @media(max-width:760px) and (max-height:710px){
  #story,article.ghost{--pic:29dvh}
@@ -486,11 +486,65 @@ body:has(#new:not([hidden])) #openList:after{content:'';position:absolute;width:
 #androidPackage code{overflow-wrap:anywhere;display:block;user-select:all;margin:8px 0}
 #androidPackage summary{color:var(--glow);font-size:14px;cursor:pointer}
 #androidPackage:not([hidden])~#nativeInstall{background:transparent;color:var(--glow);border:1px solid var(--line)}
-</style></head><body><div id="scene" aria-hidden="true"><canvas></canvas></div><header><button id="openList" popovertarget="drawer" title="Headlines, weather and time" aria-label="Headlines, weather and time"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="home" popovertarget="menu" aria-label="60Smart – For you and settings" title="For you and settings"><i>60</i>Smart</button><nav id="categories" aria-label="News categories"></nav><div class="tools"><button id="search" aria-label="Search" title="Search"></button><button id="play" aria-pressed="false" title="Start slideshow"></button><button id="motion" aria-label="Pause space" title="Pause space"></button></div></header><button id="clear" title="View space" aria-label="View space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg><span hidden>View space</span></button><main><section><div id="find" hidden><input type="search" aria-label="Search" placeholder="Search this feed"></div><div class="frame"><button id="prev" title="Previous story" aria-label="Previous story"></button><article id="story" aria-live="polite">Loading stories…</article><button id="next" title="Next story" aria-label="Next story"></button></div><div class="rail" aria-hidden="true"><b></b></div></section><nav id="menu" popover><div class="row"><button id="prefs"></button><button id="theme" aria-label="Switch theme"></button><button popovertarget="menu" aria-label="Close menu">✕</button></div><button id="installEntry" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg><span><b id="entryLabel">Install 60Smart</b><small id="entryNote"></small></span><span class="spacer"></span>›</button><div id="views"></div><div id="topics"></div><label>Slideshow interval<select id="speed"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Glass opacity<input id="glass" type="range" min="35" max="96"></label></nav></main><aside id="drawer" popover><div class="row"><select id="city" aria-label="Forecast city"></select><span class="spacer"></span><button id="closeList" popovertarget="drawer" aria-label="Close list">✕</button></div><div class="row"><time id="clock"></time><span id="today"></span></div><div id="weather"></div><div class="row listTitle"><h2 id="listTitle">Headlines</h2><span class="spacer"></span><span id="count"></span></div><div class="row feedInfo"><span id="position"></span><button id="new" hidden></button><span id="status">Checking feeds…</span></div><div id="queue"></div></aside><dialog><form method="dialog"><div class="row"><h2>Choose your interests</h2><span class="spacer"></span
+.tools{margin-right:0}
+#homeWeather{display:none;color:#8de5ff;gap:4px;font-size:14px;font-weight:650;padding:0;height:42px;align-items:center;justify-content:center}
+#homeWeather svg{width:22px;height:22px;filter:drop-shadow(0 0 5px #009dffa6)}
+#homeWeather[data-sky=sun] svg{color:#ffda75}
+#homeWeather[data-sky=storm] svg{color:#d6b1ff}
+#drawer .place{min-width:0;flex:1}
+.place label{display:block;color:var(--sub);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#city{width:100%;text-overflow:ellipsis}
+#locate{color:var(--glow);width:42px;height:42px}
+#cityPicker{padding:18px;overflow:auto;max-height:85dvh}
+#cityPicker h2{font-size:20px}
+#placeForm{display:flex;gap:10px;margin:8px 0}
+#placeForm input{margin:0;min-width:0;font-size:16px}
+#placeForm button{border-radius:10px}
+#cityPicker small{color:var(--sub);font-size:12px}
+#places{overflow-y:auto;max-height:45dvh;margin-top:12px;overscroll-behavior:contain}
+#places button{width:100%;display:flex;justify-content:space-between;text-align:left;gap:14px;border-top:1px solid var(--line);padding:13px 4px}
+#places button:hover{color:var(--glow)}
+#places small{text-align:right}
+#weather{flex:none}
+@media(max-width:760px){
+ #homeWeather{display:flex;position:absolute;left:50%;transform:translateX(-50%);top:6px;min-width:52px}
+ #home,i{font-size:clamp(15px,4.35vw,20px)}
+ #home{padding:0 1px 0 4px}
+ #home:after{margin-left:5px}
+ .tools{margin-right:0;gap:3px}
+ .tools button{width:38px;height:40px}
+ header{padding-inline:9px}
+}
+@media(max-width:365px){
+ #home,i{font-size:14px}
+ #home:after{display:none}
+ .tools{gap:0}
+ .tools button{width:33px}
+ #homeWeather{font-size:12px;gap:2px}
+ #homeWeather svg{width:19px}
+}
+
+article .lens[data-publisher]:empty{
+ height:min(27dvh,245px);min-height:0;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(ellipse 94% 71% at 50% 129%,#081733 0 80%,#56caff 81%,#207fcc88 82%,transparent 90%),radial-gradient(ellipse at 35% 90%,#2465a3,#092246 53%,#020d20);
+ mask:linear-gradient(#000 80%,transparent)
+}
+article .lens[data-publisher]:empty:before{
+ content:'';position:absolute;inset:0;background:radial-gradient(#afeaff80 .75px,transparent 1px) 0 0 / 19px 19px;mask:linear-gradient(110deg,#000,transparent 45%,#000)
+}
+article .lens[data-publisher]:empty:after{
+ content:attr(data-publisher);display:block!important;position:relative;font:700 clamp(21px,5vw,38px)/1.15 'Segoe UI',sans-serif;text-align:center;letter-spacing:.03em;color:#eefaff;text-shadow:0 0 18px #2896ef;max-width:75%;margin-bottom:4%
+}
+article .lens[data-publisher]:empty+.copy{justify-content:flex-start}
+@media(max-width:760px) and (min-height:511px){
+ .frame:has(#story .lens:empty) :is(#prev,#next){top:13dvh}
+}
+@media(max-height:510px) and (max-width:760px){article .lens[data-publisher]:empty{display:none}}
+</style></head><body><div id="scene" aria-hidden="true"><canvas></canvas></div><header><button id="openList" popovertarget="drawer" title="Headlines, weather and time" aria-label="Headlines, weather and time"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="home" popovertarget="menu" aria-label="60Smart – For you and settings" title="For you and settings"><i>60</i>Smart</button><button id="homeWeather" popovertarget="drawer" aria-label="Home weather" title="Home weather"></button><nav id="categories" aria-label="News categories"></nav><div class="tools"><button id="search" aria-label="Search" title="Search"></button><button id="play" aria-pressed="false" title="Start slideshow"></button><button id="motion" aria-label="Pause space" title="Pause space"></button></div></header><main><section><div id="find" hidden><input type="search" aria-label="Search" placeholder="Search this feed"></div><div class="frame"><button id="prev" title="Previous story" aria-label="Previous story"></button><article id="story" aria-live="polite">Loading stories…</article><button id="next" title="Next story" aria-label="Next story"></button></div><div class="rail" aria-hidden="true"><b></b></div></section><nav id="menu" popover><div class="row"><button id="prefs"></button><button id="theme" aria-label="Switch theme"></button><button popovertarget="menu" aria-label="Close menu">✕</button></div><button id="installEntry" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg><span><b id="entryLabel">Install 60Smart</b><small id="entryNote"></small></span><span class="spacer"></span>›</button><div id="views"></div><div id="topics"></div><label>Slideshow interval<select id="speed"><option value="8">8 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Glass opacity<input id="glass" type="range" min="35" max="96"></label></nav></main><aside id="drawer" popover><div class="row"><div class="place"><label for="city">Home weather</label><select id="city" aria-label="Home city"></select></div><button id="locate" aria-label="Search for a city" title="Search for a city"></button><button id="closeList" popovertarget="drawer" aria-label="Close list">✕</button></div><div class="row"><time id="clock"></time><span id="today"></span></div><div id="weather"></div><div class="row listTitle"><h2 id="listTitle">Headlines</h2><span class="spacer"></span><span id="count"></span></div><div class="row feedInfo"><span id="position"></span><button id="new" hidden></button><span id="status">Checking feeds…</span></div><div id="queue"></div></aside><dialog><form method="dialog"><div class="row"><h2>Choose your interests</h2><span class="spacer"></span
           ><button id="close" aria-label="Cancel" value="cancel"></button></div><p>
           For you shows the topics you select. Leave all unselected to see
           everything.
-        </p><div id="choices"></div><p>Preferences and saved stories stay in this browser.</p><button class="primary" value="ok">Apply interests</button></form></dialog><dialog id="installInfo" aria-labelledby="installTitle"><div class="row"><img width="52" height="52" alt="" src="./icon-192.png"><div><h2 id="installTitle">Install 60Smart</h2><div class="origin">khwajai.co.uk</div></div><button id="dismissInstall" aria-label="Close installation details">✕</button></div>
+        </p><div id="choices"></div><p>Preferences and saved stories stay in this browser.</p><button class="primary" value="ok">Apply interests</button></form></dialog><dialog id="cityPicker" aria-labelledby="chooseCity"><div class="row"><h2 id="chooseCity">Choose home city</h2><span class="spacer"></span><button id="cancelCity" aria-label="Close city search">✕</button></div><form id="placeForm"><input type="search" id="placeText" placeholder="City or country" autocomplete="off" aria-label="City or country"><button type="submit" class="primary">Search</button></form><small>Search checks other towns with Open-Meteo.</small><div id="places"></div></dialog><dialog id="installInfo" aria-labelledby="installTitle"><div class="row"><img width="52" height="52" alt="" src="./icon-192.png"><div><h2 id="installTitle">Install 60Smart</h2><div class="origin">khwajai.co.uk</div></div><button id="dismissInstall" aria-label="Close installation details">✕</button></div>
 <div id="androidPackage" hidden>
 <a class="primary" download="60Smart.apk" href="./60Smart.apk">Download Android APK ↓</a>
 <p>60Smart 1.0 · Android 10+ · 140 KB</p>
@@ -508,22 +562,38 @@ body:has(#new:not([hidden])) #openList:after{content:'';position:absolute;width:
 window.staticFeed=async function(){
  const feeds=Object.entries({World:'world',UK:'uk',Business:'business',Technology:'technology',Science:'science_and_environment',Health:'health',Culture:'entertainment_and_arts',Sport:'../sport'}).map(([topic,path])=>[topic,'BBC',new URL(path+'/rss.xml','https://feeds.bbci.co.uk/news/').href])
  for(const topic of ['World','Business','Technology','Science','Sport','Culture'])feeds.push([topic,'The Guardian','https://www.theguardian.com/'+topic.toLowerCase()+'/rss'])
+ feeds.push(...[["World","Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml","aljazeera.com",false],["World","DW","https://rss.dw.com/rdf/rss-en-world","dw.com",true],["World","France 24","https://www.france24.com/en/rss","france24.com",false],["World","NPR","https://feeds.npr.org/1004/rss.xml","npr.org",false],["World","UN News","https://news.un.org/feed/subscribe/en/news/all/rss.xml","un.org",false],["UK","Sky News","https://feeds.skynews.com/feeds/rss/uk.xml","sky.com",false],["Business","CNBC","https://www.cnbc.com/id/10001147/device/rss/rss.html","cnbc.com",true],["Technology","WIRED","https://www.wired.com/feed/rss","wired.com",true],["Science","NASA","https://www.nasa.gov/feed/","nasa.gov",true],["World","Dawn","https://www.dawn.com/feeds/world","dawn.com",true]])
+ async function publisherFeed(response){
+  const doc=new DOMParser().parseFromString(await response.text(),'application/xml')
+  return {status:'ok',items:Array.from(doc.getElementsByTagName('item')).slice(0,15).map(item=>{
+   const read=key=>item.getElementsByTagName(key)[0]?.textContent?.trim()||''
+   const media=Array.from(item.getElementsByTagName('*')).find(el=>['media:content','media:thumbnail','enclosure'].includes(el.tagName)&&el.getAttribute('url')&&(!el.getAttribute('type')||el.getAttribute('type').startsWith('image/')))
+   return {title:read('title'),description:read('description'),link:read('link'),pubDate:read('pubDate')||read('dc:date'),thumbnail:media?.getAttribute('url')||read('image')}
+  })}
+ }
  const clean=s=>{
  const el=document.createElement('textarea')
  el.innerHTML=String(s||'').replace(/<[^>]+>/g,' ').replaceAll('<','&lt;')
  return el.value.replace(/\s+/g,' ').trim()
  }
  let available=0
- const rows=await Promise.all(feeds.map(async([topic,source,path])=>{
+ const rows=await Promise.all(feeds.map(async([topic,source,path,domain,direct])=>{
  try{
- const res=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(path),{signal:AbortSignal.timeout(8500)})
- const data=await res.json()
+ const res=await fetch(direct?path:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(path),{signal:AbortSignal.timeout(8500),credentials:'omit',referrerPolicy:'no-referrer'})
+ if(!res.ok)return []
+ const data=direct?await publisherFeed(res):await res.json()
  if(data.status!=='ok')return []
  const stories=data.items.map(a=>{
+ const allowed=domain?[domain]:source==='BBC'?['bbc.co.uk','bbc.com']:['theguardian.com']
+ let link
+ try{link=new URL(a.link)}catch{return null}
+ if(link.protocol!=='https:'||!allowed.some(host=>link.hostname===host||link.hostname.endsWith('.'+host)))return null
+ link.hash=''
+ for(const key of [...link.searchParams.keys()])if(/^utm_|^at_|^ref$/.test(key))link.searchParams.delete(key)
  const words=clean(a.description).split(' ')
  const image=String(a.thumbnail||a.enclosure?.link||'').replace('ichef.bbci.co.uk/ace/standard/240/','ichef.bbci.co.uk/ace/standard/976/')
- return {topic,source,title:clean(a.title),url:String(a.link).split(/[?#]/)[0],time:Date.parse(a.pubDate.replace(' ','T')+'Z'),brief:words.slice(0,60).join(' ')+(words.length>60?'…':''),image:image.startsWith('https://')?image:''}
- }).filter(i=>i.title&&/^https:\/\/(?:[\w-]+\.)*(?:bbc\.co\.uk|bbc\.com|theguardian\.com)\//i.test(i.url))
+ return {topic,source,title:clean(a.title),url:link.href,time:Date.parse(direct?a.pubDate:String(a.pubDate).replace(' ','T')+'Z'),brief:words.slice(0,60).join(' ')+(words.length>60?'…':''),image:image.startsWith('https://')?image:''}
+ }).filter(i=>i?.title&&Number.isFinite(i.time))
  if(stories.length)available++
  return stories
  }catch{return []}
@@ -707,7 +777,7 @@ function choose(v) {
   view = v;
   pos = 0;
   $("#find").hidden = true;
-  $("input").value = "";
+  $("#find input").value = "";
   render();
   $("#menu").hidePopover();
   window.scrollTo(0, 0);
@@ -718,12 +788,12 @@ document
 
 $("#search").onclick = () => {
   $("#find").hidden = !$("#find").hidden;
-  $("input").value = "";
+  $("#find input").value = "";
   pos = 0;
   render();
-  if (!$("#find").hidden) $("input").focus();
+  if (!$("#find").hidden) $("#find input").focus();
 };
-$("input").oninput = () => {
+$("#find input").oninput = () => {
   pos = 0;
   render();
 };
@@ -789,7 +859,7 @@ function scheduleFlip(){
  clearTimeout(flipTimer)
  if(!playing)return
  flipTimer=setTimeout(()=>{
- if(document.hidden||document.body.classList.contains('clear')||document.querySelector(':popover-open,dialog[open]')||!$('#find').hidden||window.frameElement?.offsetWidth===0){scheduleFlip();return}
+ if(document.hidden||document.querySelector(':popover-open,dialog[open]')||!$('#find').hidden||window.frameElement?.offsetWidth===0){scheduleFlip();return}
  if(list.length>1)move(1)
  },Number(speed.value)*1000)
 }
@@ -806,7 +876,7 @@ speed.onchange=()=>{save('interval',speed.value);scheduleFlip()}
 document.addEventListener('visibilitychange',scheduleFlip)
 togglePlay(false)
 function render() {
-  const q = $("input").value.toLowerCase().trim();
+  const q = $("#find input").value.toLowerCase().trim();
   list = (
     view === "Saved"
       ? saved
@@ -850,7 +920,7 @@ function render() {
   }
   const marked = saved.some((s) => s.url === i.url);
   box.innerHTML =
-    '<div class="lens">'+pic(i, "cover")+'</div>' +
+    '<div class="lens" data-publisher="'+esc(i.source)+'">'+pic(i, "cover")+'</div>' +
     '<div class="copy"><div class="row"><span class="tag">' +
     i.topic +
     '</span><span class="spacer"></span><span class="age">' +
@@ -963,7 +1033,7 @@ function move(d){
 $("#prev").onclick = () => move(-1);
 $("#next").onclick = () => move(1);
 document.onkeydown = (e) => {
-  if ($("#drawer").matches(":popover-open") || document.querySelector("#menu").matches(":popover-open") || document.body.classList.contains("clear") || document.querySelector("dialog[open]") || e.target.tagName === "INPUT") return;
+  if ($("#drawer").matches(":popover-open") || document.querySelector("#menu").matches(":popover-open") || document.querySelector("dialog[open]") || e.target.tagName === "INPUT") return;
   if (["ArrowDown", "ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)) {
     e.preventDefault();
     move(["ArrowDown","ArrowRight"].includes(e.key) ? 1 : -1);
@@ -1043,15 +1113,6 @@ const slider=$('#glass')
 slider.value=load('glass')||73
 slider.oninput=()=>{document.documentElement.style.setProperty('--opacity',slider.value/100);document.documentElement.style.setProperty('--alpha',slider.value/100);save('glass',slider.value)}
 slider.oninput()
-const clearView=$('#clear')
-clearView.onclick=()=>{
-  const on=document.body.classList.toggle('clear')
-  for(const el of [document.querySelector('main'),document.querySelector('header')])el.inert=on
-  clearView.setAttribute('aria-pressed',on)
-  clearView.querySelector('span').textContent=on?'Restore news':'View space'
-  clearView.title=clearView.querySelector("span").textContent;clearView.setAttribute("aria-label",clearView.title)
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('clear'))clearView.click()})
 refresh();
 if (!snapshot) {
   setInterval(refresh, 300000);
@@ -1067,13 +1128,86 @@ if (!snapshot) {
 
 
 // City-local clock and three-day forecast. No geolocation required.
-const cities={
- London:[51.51,-.13,'Europe/London'],Birmingham:[52.48,-1.89,'Europe/London'],Manchester:[53.48,-2.24,'Europe/London'],Edinburgh:[55.95,-3.19,'Europe/London'],
- Dublin:[53.35,-6.26,'Europe/Dublin'],Paris:[48.86,2.35,'Europe/Paris'],Dubai:[25.2,55.27,'Asia/Dubai'],Karachi:[24.86,67.01,'Asia/Karachi'],Islamabad:[33.69,73.04,'Asia/Karachi'],Delhi:[28.61,77.21,'Asia/Kolkata'],Mumbai:[19.08,72.88,'Asia/Kolkata'],Hyderabad:[17.39,78.49,'Asia/Kolkata'],Singapore:[1.29,103.85,'Asia/Singapore'],Tokyo:[35.68,139.69,'Asia/Tokyo'],Sydney:[-33.87,151.21,'Australia/Sydney'],'New York':[40.71,-74.01,'America/New_York'],'Los Angeles':[34.05,-118.24,'America/Los_Angeles'],Toronto:[43.65,-79.38,'America/Toronto']
+const cities=Object.assign(Object.create(null),{"Andorra la Vella":[42.50779,1.52109,"Europe/Andorra","AD"],"Dubai":[25.07725,55.30927,"Asia/Dubai","AE"],"Abu Dhabi":[24.45118,54.39696,"Asia/Dubai","AE"],"Kabul":[34.52813,69.17233,"Asia/Kabul","AF"],"Saint John’s":[17.12096,-61.84329,"America/Antigua","AG"],"The Valley":[18.21704,-63.05783,"America/Anguilla","AI"],"Tirana":[41.32744,19.81866,"Europe/Tirane","AL"],"Yerevan":[40.17765,44.5126,"Asia/Yerevan","AM"],"Luanda":[-8.83682,13.23432,"Africa/Luanda","AO"],"Buenos Aires":[-34.61315,-58.37723,"America/Argentina/Buenos_Aires","AR"],"Pago Pago":[-14.27806,-170.7025,"Pacific/Pago_Pago","AS"],"Vienna":[48.20849,16.37208,"Europe/Vienna","AT"],"Sydney":[-33.86785,151.20732,"Australia/Sydney","AU"],"Canberra":[-35.28346,149.12807,"Australia/Sydney","AU"],"Oranjestad":[12.52398,-70.02703,"America/Aruba","AW"],"Mariehamn":[60.09726,19.93481,"Europe/Mariehamn","AX"],"Baku":[40.37767,49.89201,"Asia/Baku","AZ"],"Sarajevo":[43.84864,18.35644,"Europe/Sarajevo","BA"],"Bridgetown":[13.10732,-59.62021,"America/Barbados","BB"],"Dhaka":[23.7104,90.40744,"Asia/Dhaka","BD"],"Brussels":[50.85,4.35,"Europe/Brussels","BE"],"Ouagadougou":[12.36566,-1.53388,"Africa/Ouagadougou","BF"],"Sofia":[42.69751,23.32415,"Europe/Sofia","BG"],"Manama":[26.22787,50.58565,"Asia/Bahrain","BH"],"Bujumbura":[-3.38193,29.36142,"Africa/Bujumbura","BI"],"Gitega":[-3.42708,29.92463,"Africa/Bujumbura","BI"],"Porto-Novo":[6.49646,2.60359,"Africa/Porto-Novo","BJ"],"Cotonou":[6.36536,2.41833,"Africa/Porto-Novo","BJ"],"Gustavia":[17.895,-62.851,"America/St_Barthelemy","BL"],"Hamilton":[32.2949,-64.78303,"Atlantic/Bermuda","BM"],"Bandar Seri Begawan":[4.89035,114.94006,"Asia/Brunei","BN"],"Sucre":[-19.03332,-65.26274,"America/La_Paz","BO"],"La Paz":[-16.5,-68.15,"America/La_Paz","BO"],"Kralendijk":[12.15,-68.26667,"America/Kralendijk","BQ"],"Brasília":[-15.77972,-47.92972,"America/Sao_Paulo","BR"],"Nassau":[25.05823,-77.34306,"America/Nassau","BS"],"Thimphu":[27.46609,89.64191,"Asia/Thimphu","BT"],"Gaborone":[-24.65451,25.90859,"Africa/Gaborone","BW"],"Minsk":[53.90019,27.56653,"Europe/Minsk","BY"],"Belmopan":[17.25376,-88.76401,"America/Belize","BZ"],"Ottawa":[45.41117,-75.69812,"America/Toronto","CA"],"Toronto":[43.65333,-79.38389,"America/Toronto","CA"],"West Island":[-12.15681,96.82251,"Indian/Cocos","CC"],"Kinshasa":[-4.32758,15.31357,"Africa/Kinshasa","CD"],"Bangui":[4.36122,18.55496,"Africa/Bangui","CF"],"Brazzaville":[-4.26613,15.28318,"Africa/Brazzaville","CG"],"Bern":[46.94809,7.44744,"Europe/Zurich","CH"],"Yamoussoukro":[6.82055,-5.27674,"Africa/Abidjan","CI"],"Abidjan":[5.35444,-4.00167,"Africa/Abidjan","CI"],"Avarua":[-21.2075,-159.77546,"Pacific/Rarotonga","CK"],"Santiago":[-33.45694,-70.64827,"America/Santiago","CL"],"Yaoundé":[3.86667,11.51667,"Africa/Douala","CM"],"Beijing":[39.9075,116.39723,"Asia/Shanghai","CN"],"Bogotá":[4.60971,-74.08175,"America/Bogota","CO"],"San José":[9.93388,-84.08489,"America/Costa_Rica","CR"],"Havana":[23.13302,-82.38304,"America/Havana","CU"],"Praia":[14.93152,-23.51254,"Atlantic/Cape_Verde","CV"],"Willemstad":[12.12246,-68.88641,"America/Curacao","CW"],"Flying Fish Cove":[-10.42172,105.67912,"Indian/Christmas","CX"],"Nicosia":[35.17284,33.35397,"Asia/Nicosia","CY"],"Prague":[50.08804,14.42076,"Europe/Prague","CZ"],"Berlin":[52.52437,13.41053,"Europe/Berlin","DE"],"Djibouti":[11.58901,43.14503,"Africa/Djibouti","DJ"],"Copenhagen":[55.67594,12.56553,"Europe/Copenhagen","DK"],"Roseau":[15.30174,-61.38808,"America/Dominica","DM"],"Santo Domingo":[18.47186,-69.89232,"America/Santo_Domingo","DO"],"Algiers":[36.73225,3.08746,"Africa/Algiers","DZ"],"Quito":[-0.22985,-78.52495,"America/Guayaquil","EC"],"Tallinn":[59.43696,24.75353,"Europe/Tallinn","EE"],"Cairo":[30.06263,31.24967,"Africa/Cairo","EG"],"Laayoune":[27.1418,-13.18797,"Africa/El_Aaiun","EH"],"Asmara":[15.33805,38.93184,"Africa/Asmara","ER"],"Madrid":[40.4165,-3.70256,"Europe/Madrid","ES"],"Addis Ababa":[9.02497,38.74689,"Africa/Addis_Ababa","ET"],"Helsinki":[60.16952,24.93545,"Europe/Helsinki","FI"],"Suva":[-18.13683,178.42531,"Pacific/Fiji","FJ"],"Stanley":[-51.69382,-57.85701,"Atlantic/Stanley","FK"],"Palikir":[6.92477,158.16109,"Pacific/Pohnpei","FM"],"Tórshavn":[62.00973,-6.77164,"Atlantic/Faroe","FO"],"Paris":[48.85341,2.3488,"Europe/Paris","FR"],"Libreville":[0.39241,9.45356,"Africa/Libreville","GA"],"Manchester":[53.48095,-2.23743,"Europe/London","GB"],"London":[51.50853,-0.12574,"Europe/London","GB"],"Edinburgh":[55.95206,-3.19648,"Europe/London","GB"],"Cardiff":[51.48,-3.18,"Europe/London","GB"],"Birmingham":[52.48142,-1.89983,"Europe/London","GB"],"Belfast":[54.59682,-5.92541,"Europe/London","GB"],"Saint George's":[12.05288,-61.75226,"America/Grenada","GD"],"Tbilisi":[41.69143,44.83412,"Asia/Tbilisi","GE"],"Cayenne":[4.9381,-52.33455,"America/Cayenne","GF"],"Saint Peter Port":[49.45981,-2.53527,"Europe/Guernsey","GG"],"Accra":[5.55602,-0.1969,"Africa/Accra","GH"],"Gibraltar":[36.14474,-5.35257,"Europe/Gibraltar","GI"],"Nuuk":[64.18347,-51.72157,"America/Nuuk","GL"],"Banjul":[13.45274,-16.57803,"Africa/Banjul","GM"],"Conakry":[9.53795,-13.67729,"Africa/Conakry","GN"],"Basse-Terre":[15.99714,-61.73214,"America/Guadeloupe","GP"],"Malabo":[3.75578,8.78166,"Africa/Malabo","GQ"],"Ciudad de la Paz":[1.5925,10.82361,"Africa/Malabo","GQ"],"Athens":[37.98376,23.72784,"Europe/Athens","GR"],"Grytviken":[-54.28111,-36.5092,"Atlantic/South_Georgia","GS"],"Guatemala City":[14.64072,-90.51327,"America/Guatemala","GT"],"Hagåtña":[13.47567,144.74886,"Pacific/Guam","GU"],"Bissau":[11.86357,-15.59767,"Africa/Bissau","GW"],"Georgetown":[6.80448,-58.15527,"America/Guyana","GY"],"Hong Kong":[22.27832,114.17469,"Asia/Hong_Kong","HK"],"Tegucigalpa":[14.0818,-87.20681,"America/Tegucigalpa","HN"],"Zagreb":[45.81444,15.97798,"Europe/Zagreb","HR"],"Port-au-Prince":[18.54349,-72.33881,"America/Port-au-Prince","HT"],"Budapest":[47.49835,19.04045,"Europe/Budapest","HU"],"Jakarta":[-6.21462,106.84513,"Asia/Jakarta","ID"],"Nusantara":[-0.97306,116.70861,"Asia/Makassar","ID"],"Dublin":[53.33306,-6.24889,"Europe/Dublin","IE"],"Jerusalem":[31.76904,35.21633,"Asia/Jerusalem","IL"],"Tel Aviv":[32.08088,34.78057,"Asia/Jerusalem","IL"],"Douglas":[54.15,-4.48333,"Europe/Isle_of_Man","IM"],"New Delhi":[28.62137,77.2148,"Asia/Kolkata","IN"],"Hyderabad":[17.38405,78.45636,"Asia/Kolkata","IN"],"Delhi":[28.65195,77.23149,"Asia/Kolkata","IN"],"Mumbai":[19.07283,72.88261,"Asia/Kolkata","IN"],"Baghdad":[33.34058,44.40088,"Asia/Baghdad","IQ"],"Tehran":[35.69439,51.42151,"Asia/Tehran","IR"],"Reykjavík":[64.13548,-21.89541,"Atlantic/Reykjavik","IS"],"Rome":[41.89193,12.51133,"Europe/Rome","IT"],"Saint Helier":[49.18804,-2.10491,"Europe/Jersey","JE"],"Kingston, Jamaica":[17.99702,-76.79358,"America/Jamaica","JM"],"Amman":[31.95522,35.94503,"Asia/Amman","JO"],"Tokyo":[35.6895,139.69171,"Asia/Tokyo","JP"],"Nairobi":[-1.28333,36.81667,"Africa/Nairobi","KE"],"Bishkek":[42.87,74.59,"Asia/Bishkek","KG"],"Phnom Penh":[11.56245,104.91601,"Asia/Phnom_Penh","KH"],"Tarawa":[1.3278,172.97696,"Pacific/Tarawa","KI"],"Moroni":[-11.70216,43.25506,"Indian/Comoro","KM"],"Basseterre":[17.2955,-62.72499,"America/St_Kitts","KN"],"Pyongyang":[39.03385,125.75432,"Asia/Pyongyang","KP"],"Seoul":[37.566,126.9784,"Asia/Seoul","KR"],"Kuwait City":[29.367,47.97429,"Asia/Kuwait","KW"],"George Town":[19.2866,-81.37436,"America/Cayman","KY"],"Astana":[51.1801,71.44598,"Asia/Almaty","KZ"],"Vientiane":[17.96667,102.6,"Asia/Vientiane","LA"],"Beirut":[33.89332,35.50157,"Asia/Beirut","LB"],"Castries":[13.9957,-61.00614,"America/St_Lucia","LC"],"Vaduz":[47.14151,9.52154,"Europe/Vaduz","LI"],"Sri Jayewardenepura Kotte":[6.88297,79.90708,"Asia/Colombo","LK"],"Colombo":[6.93548,79.84868,"Asia/Colombo","LK"],"Monrovia":[6.30054,-10.7969,"Africa/Monrovia","LR"],"Maseru":[-29.31667,27.48333,"Africa/Maseru","LS"],"Vilnius":[54.68916,25.2798,"Europe/Vilnius","LT"],"Luxembourg":[49.60982,6.13268,"Europe/Luxembourg","LU"],"Riga":[56.946,24.10589,"Europe/Riga","LV"],"Tripoli":[32.88743,13.18733,"Africa/Tripoli","LY"],"Rabat":[34.01325,-6.83255,"Africa/Casablanca","MA"],"Monaco":[43.73718,7.42145,"Europe/Monaco","MC"],"Tiraspol":[46.84275,29.6284,"Europe/Chisinau","MD"],"Chișinău":[47.00902,28.85938,"Europe/Chisinau","MD"],"Podgorica":[42.44124,19.26309,"Europe/Podgorica","ME"],"Marigot":[18.06819,-63.08302,"America/Marigot","MF"],"Antananarivo":[-18.91368,47.53613,"Indian/Antananarivo","MG"],"Majuro":[7.08971,171.38027,"Pacific/Majuro","MH"],"Skopje":[41.99646,21.43141,"Europe/Skopje","MK"],"Bamako":[12.60915,-7.97522,"Africa/Bamako","ML"],"Naypyidaw":[19.745,96.12972,"Asia/Yangon","MM"],"Ulaanbaatar":[47.90771,106.88324,"Asia/Ulaanbaatar","MN"],"Macau":[22.20056,113.54611,"Asia/Macau","MO"],"Saipan":[15.21233,145.7545,"Pacific/Saipan","MP"],"Fort-de-France":[14.60365,-61.07418,"America/Martinique","MQ"],"Nouakchott":[18.08581,-15.9785,"Africa/Nouakchott","MR"],"Plymouth":[16.70555,-62.21292,"America/Montserrat","MS"],"Brades":[16.79183,-62.21058,"America/Montserrat","MS"],"Valletta":[35.89968,14.5148,"Europe/Malta","MT"],"Port Louis":[-20.16194,57.49889,"Indian/Mauritius","MU"],"Malé":[4.17521,73.50916,"Indian/Maldives","MV"],"Lilongwe":[-13.96692,33.78725,"Africa/Blantyre","MW"],"Mexico City":[19.42847,-99.12766,"America/Mexico_City","MX"],"Kuala Lumpur":[3.1412,101.68653,"Asia/Kuala_Lumpur","MY"],"Putrajaya":[2.93527,101.69112,"Asia/Kuala_Lumpur","MY"],"Maputo":[-25.96553,32.58322,"Africa/Maputo","MZ"],"Windhoek":[-22.55941,17.08323,"Africa/Windhoek","NA"],"Nouméa":[-22.27407,166.44884,"Pacific/Noumea","NC"],"Niamey":[13.51366,2.1098,"Africa/Niamey","NE"],"Kingston, Norfolk Island":[-29.05459,167.96628,"Pacific/Norfolk","NF"],"Abuja":[9.05785,7.49508,"Africa/Lagos","NG"],"Managua":[12.13282,-86.2504,"America/Managua","NI"],"The Hague":[52.07667,4.29861,"Europe/Amsterdam","NL"],"Amsterdam":[52.37403,4.88969,"Europe/Amsterdam","NL"],"Oslo":[59.91273,10.74609,"Europe/Oslo","NO"],"Kathmandu":[27.70169,85.3206,"Asia/Kathmandu","NP"],"Yaren":[-0.55085,166.9252,"Pacific/Nauru","NR"],"Alofi":[-19.05294,-169.91957,"Pacific/Niue","NU"],"Wellington":[-41.28664,174.77557,"Pacific/Auckland","NZ"],"Muscat":[23.58413,58.40778,"Asia/Muscat","OM"],"Panama City":[8.9936,-79.51973,"America/Panama","PA"],"Lima":[-12.04318,-77.02824,"America/Lima","PE"],"Papeete":[-17.5347,-149.56843,"Pacific/Tahiti","PF"],"Port Moresby":[-9.47723,147.15089,"Pacific/Port_Moresby","PG"],"Manila":[14.6042,120.9822,"Asia/Manila","PH"],"Karachi":[24.8608,67.0104,"Asia/Karachi","PK"],"Islamabad":[33.72148,73.04329,"Asia/Karachi","PK"],"Warsaw":[52.22977,21.01178,"Europe/Warsaw","PL"],"Saint-Pierre":[46.77914,-56.1773,"America/Miquelon","PM"],"Adamstown":[-25.06597,-130.10147,"Pacific/Pitcairn","PN"],"San Juan":[18.46633,-66.10572,"America/Puerto_Rico","PR"],"Ramallah":[31.89964,35.20422,"Asia/Hebron","PS"],"East Jerusalem":[31.78336,35.23388,"Asia/Hebron","PS"],"Lisbon":[38.72509,-9.1498,"Europe/Lisbon","PT"],"Ngerulmud":[7.50077,134.6238,"Pacific/Palau","PW"],"Asunción":[-25.28646,-57.647,"America/Asuncion","PY"],"Doha":[25.28545,51.53096,"Asia/Qatar","QA"],"Saint-Denis":[-20.88231,55.4504,"Indian/Reunion","RE"],"Bucharest":[44.43225,26.10626,"Europe/Bucharest","RO"],"Belgrade":[44.80401,20.46513,"Europe/Belgrade","RS"],"Moscow":[55.75204,37.61781,"Europe/Moscow","RU"],"Kigali":[-1.94995,30.05885,"Africa/Kigali","RW"],"Riyadh":[24.68773,46.72185,"Asia/Riyadh","SA"],"Honiara":[-9.43333,159.95,"Pacific/Guadalcanal","SB"],"Victoria":[-4.62001,55.45501,"Indian/Mahe","SC"],"Khartoum":[15.55177,32.53241,"Africa/Khartoum","SD"],"Stockholm":[59.32938,18.06871,"Europe/Stockholm","SE"],"Singapore":[1.28967,103.85007,"Asia/Singapore","SG"],"Jamestown":[-15.92488,-5.71816,"Atlantic/St_Helena","SH"],"Ljubljana":[46.05108,14.50513,"Europe/Ljubljana","SI"],"Longyearbyen":[78.22334,15.64689,"Arctic/Longyearbyen","SJ"],"Bratislava":[48.14816,17.10674,"Europe/Bratislava","SK"],"Freetown":[8.48714,-13.2356,"Africa/Freetown","SL"],"San Marino":[43.93667,12.44639,"Europe/San_Marino","SM"],"Dakar":[14.6937,-17.44406,"Africa/Dakar","SN"],"Mogadishu":[2.03711,45.34375,"Africa/Mogadishu","SO"],"Paramaribo":[5.86638,-55.16682,"America/Paramaribo","SR"],"Juba":[4.85165,31.58247,"Africa/Juba","SS"],"São Tomé":[0.33756,6.7299,"Africa/Sao_Tome","ST"],"San Salvador":[13.68935,-89.18718,"America/El_Salvador","SV"],"Philipsburg":[18.026,-63.04582,"America/Lower_Princes","SX"],"Damascus":[33.5102,36.29128,"Asia/Damascus","SY"],"Mbabane":[-26.31667,31.13333,"Africa/Mbabane","SZ"],"Lobamba":[-26.46667,31.2,"Africa/Mbabane","SZ"],"Cockburn Town":[21.46122,-71.14188,"America/Grand_Turk","TC"],"N'Djamena":[12.10672,15.0444,"Africa/Ndjamena","TD"],"Port-aux-Français":[-49.34916,70.21937,"Indian/Kerguelen","TF"],"Lomé":[6.12874,1.22154,"Africa/Lome","TG"],"Bangkok":[13.75398,100.50144,"Asia/Bangkok","TH"],"Dushanbe":[38.53575,68.77905,"Asia/Dushanbe","TJ"],"Dili":[-8.55861,125.57361,"Asia/Dili","TL"],"Ashgabat":[37.95,58.38333,"Asia/Ashgabat","TM"],"Tunis":[36.81897,10.16579,"Africa/Tunis","TN"],"Nuku‘alofa":[-21.13683,-175.20114,"Pacific/Tongatapu","TO"],"Ankara":[39.91987,32.85427,"Europe/Istanbul","TR"],"Port of Spain":[10.66668,-61.51889,"America/Port_of_Spain","TT"],"Funafuti":[-8.52425,179.19417,"Pacific/Funafuti","TV"],"Taipei":[25.05306,121.52639,"Asia/Taipei","TW"],"Dodoma":[-6.17221,35.73947,"Africa/Dar_es_Salaam","TZ"],"Dar es Salaam":[-6.82349,39.26951,"Africa/Dar_es_Salaam","TZ"],"Kyiv":[50.45466,30.5238,"Europe/Kyiv","UA"],"Kampala":[0.31628,32.58219,"Africa/Kampala","UG"],"Washington, D.C.":[38.89511,-77.03637,"America/New_York","US"],"New York":[40.71427,-74.00597,"America/New_York","US"],"Los Angeles":[34.05223,-118.24368,"America/Los_Angeles","US"],"Montevideo":[-34.90328,-56.18816,"America/Montevideo","UY"],"Tashkent":[41.26465,69.21627,"Asia/Tashkent","UZ"],"Vatican City":[41.90268,12.45414,"Europe/Vatican","VA"],"Kingstown":[13.15527,-61.22742,"America/St_Vincent","VC"],"Caracas":[10.48801,-66.87919,"America/Caracas","VE"],"Road Town":[18.42693,-64.62079,"America/Tortola","VG"],"Charlotte Amalie":[18.3419,-64.9307,"America/St_Thomas","VI"],"Hanoi":[21.0245,105.84117,"Asia/Bangkok","VN"],"Port-Vila":[-17.73648,168.31366,"Pacific/Efate","VU"],"Mata-Utu":[-13.28163,-176.17453,"Pacific/Wallis","WF"],"Apia":[-13.83333,-171.76666,"Pacific/Apia","WS"],"Pristina":[42.67272,21.16688,"Europe/Belgrade","XK"],"Sanaa":[15.35452,44.20646,"Asia/Aden","YE"],"Aden":[12.77957,45.03852,"Asia/Aden","YE"],"Mamoudzou":[-12.78234,45.22878,"Indian/Mayotte","YT"],"Pretoria":[-25.74486,28.18783,"Africa/Johannesburg","ZA"],"Bloemfontein":[-29.12107,26.214,"Africa/Johannesburg","ZA"],"Cape Town":[-33.92584,18.42322,"Africa/Johannesburg","ZA"],"Lusaka":[-15.40669,28.28713,"Africa/Lusaka","ZM"],"Harare":[-17.82772,31.05337,"Africa/Harare","ZW"],"Diego Garcia":[-7.3195,72.4229,"Indian/Chagos","IO"],"Fakaofo":[-9.38,-171.24,"Pacific/Fakaofo","TK"],"Hargeisa":[9.56,44.06,"Africa/Mogadishu","SO"],"Tifariti":[26.16,-10.57,"Africa/El_Aaiun","EH"]})
+const city=$('#city'),drawer=$('#drawer'),picker=$('#cityPicker'),placeText=$('#placeText'),results=$('#places')
+const regions=new Intl.DisplayNames(['en'],{type:'region'})
+const region=key=>cities[key][3]?regions.of(cities[key][3]):''
+function addCity(key,data){
+ if(!key||!Array.isArray(data)||!Number.isFinite(data[0])||!Number.isFinite(data[1])||!(/^[A-Z]{2}$/.test(data[3])))return false
+ try{new Intl.DateTimeFormat('en',{timeZone:data[2]})}catch{return false}
+ cities[key]=data
+ return true
 }
-const city=$('#city'), drawer=$('#drawer')
-for(const key of Object.keys(cities))city.add(new Option(key,key))
-city.value=Object.hasOwn(cities,load('city'))?load('city'):'London'
+const customPlace=load('customPlace')
+if(customPlace?.key)addCity(customPlace.key,customPlace.data)
+function listCities(key){
+ city.replaceChildren()
+ for(const name of Object.keys(cities).sort((a,b)=>a.localeCompare(b,'en')))city.add(new Option(name+' · '+cities[name][3],name))
+ city.value=key
+}
+listCities(Object.hasOwn(cities,load('city'))?load('city'):'London')
+function chooseCity(key){
+ city.value=key
+ save('city',key)
+ if(drawer.matches(':popover-open')){clockTime();getWeather();fillDrawer()}
+}
+function matchText(str){return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+function placeChoice(name,country,action){
+ const button=document.createElement('button')
+ button.type='button'
+ const sub=document.createElement('small')
+ sub.textContent=country
+ button.append(name,sub)
+ button.onclick=()=>{picker.close();action();if(!drawer.matches(':popover-open'))drawer.showPopover()}
+ results.append(button)
+}
+let lookup
+function localChoices(){
+ lookup?.abort()
+ results.replaceChildren()
+ const q=matchText(placeText.value)
+ const matches=Object.keys(cities).filter(k=>matchText(k).includes(q)||matchText(region(k)).includes(q)||matchText(cities[k][3])===q)
+ matches.sort((a,b)=>Number(matchText(b).startsWith(q))-Number(matchText(a).startsWith(q))||a.localeCompare(b,'en'))
+ for(const k of matches)placeChoice(k,region(k),()=>chooseCity(k))
+ if(!matches.length)results.textContent='Tap Search to look up another town.'
+ results.scrollTop=0
+}
+$('#locate').innerHTML=icon('search')
+$('#locate').onclick=()=>{
+ drawer.hidePopover();placeText.value='';picker.showModal();localChoices();placeText.focus()
+}
+picker.onclose=()=>{lookup?.abort();if(!drawer.matches(':popover-open'))drawer.showPopover()}
+$('#cancelCity').onclick=()=>picker.close()
+placeText.oninput=localChoices
+$('#placeForm').onsubmit=async e=>{
+ e.preventDefault()
+ const name=placeText.value.trim()
+ if(name.length<2){localChoices();return}
+ lookup?.abort()
+ const ctl=lookup=new AbortController()
+ const timer=setTimeout(()=>ctl.abort(),8000)
+ if(!results.children.length)results.replaceChildren()
+ const note=document.createElement('p')
+ note.textContent='Looking up towns…';results.prepend(note)
+ try{
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=12&language=en&name='+encodeURIComponent(name),{signal:ctl.signal})
+  if(!r.ok)throw Error()
+  const data=await r.json()
+  if(ctl!==lookup||ctl.signal.aborted)return
+  note.textContent=data.results?.length?'Town search':'No additional towns found.'
+  for(const p of [...(data.results||[])].reverse()){
+   const key=p.name+(p.admin1?', '+p.admin1:'')
+   const coords=[p.latitude,p.longitude,p.timezone,p.country_code]
+   if(!p.timezone||!p.country_code)continue
+   placeChoice(p.name,[p.admin1,p.country].filter(Boolean).join(', '),()=>{
+    if(addCity(key,coords)){save('customPlace',{key,data:coords});listCities(key);chooseCity(key)}
+   })
+   note.after(results.lastChild)
+  }
+  results.scrollTop=0
+ }catch{note.textContent='Town search unavailable. Try the saved list below.'}
+ finally{clearTimeout(timer)}
+}
 function clockTime(){
  const timeZone=cities[city.value][2]
  $('#clock').textContent=format(Date.now(),{timeZone,hour:'2-digit',minute:'2-digit',second:'2-digit'})
@@ -1082,19 +1216,39 @@ function clockTime(){
 function condition(c){
  return c===0?'Clear':c<3?'Partly cloudy':c===3?'Cloudy':c<50?'Fog':c<60?'Drizzle':c<70?'Rain':c<80?'Snow':c<85?'Showers':c<90?'Snow showers':'Storms'
 }
+function drawWeather(current,offline=false){
+ const btn=$('#homeWeather'),code=current?.weather_code,night=current?.is_day===0
+ const cloud='<path d="M6 18a4 4 0 0 1-.3-8 6.3 6.3 0 0 1 12.2.4A3.9 3.9 0 0 1 18 18Z"/>'
+ const sun='<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>'
+ let symbol=cloud
+ if(code===0)symbol=night?'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>':sun
+ else if(code<3)symbol='<path d="M7 9a4 4 0 1 1 6 0M10 1v1M3 3l1 1M1 8h2M17 3l-1 1"/><g transform="translate(3 5) scale(.85)">'+cloud+'</g>'
+ else if(code>=45){
+  const marks=code>=95?'M13 15l-3 4h4l-3 4':code<50?'M5 18h14M8 21h9':(code>=70&&code<80)||code>=85?'M7 18h.1M12 21h.1M17 18h.1':'M8 17l-1 3m6-3-1 4m6-4-1 3'
+  symbol='<g transform="translate(0 -3)">'+cloud+'</g><path d="'+marks+'"/>'
+ }
+ const temp=current?Math.round(current.temperature_2m)+'°':''
+ btn.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+symbol+'</svg><span>'+temp+'</span>'
+ btn.dataset.sky=code===0&&!night?'sun':code>=95?'storm':'sky'
+ btn.title=city.value+' · '+(current?temp+'C · '+condition(code)+(offline?' · Cached':''):'Home weather')+' · Change city'
+ btn.setAttribute('aria-label',btn.title)
+}
+
 function forecast(data,offline=false){
  const {current:c,daily:d}=data
- $('#weather').innerHTML='<div class="current">'+Math.round(c.temperature_2m)+'°C · '+condition(c.weather_code)+'</div><div class="days">'+d.time.slice(0,3).map((day,n)=>'<div><b>'+format(Date.parse(day+'T12:00Z'),{weekday:'short',timeZone:'UTC'})+'</b><span>'+condition(d.weather_code[n])+'</span>'+Math.round(d.temperature_2m_max[n])+'° / '+Math.round(d.temperature_2m_min[n])+'°</div>').join('')+'</div><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo · '+(offline?'Cached ':'')+esc(c.time.replace('T',' '))+'</a>'
+ drawWeather(c,offline)
+ $('#weather').innerHTML='<div class="current">'+Math.round(c.temperature_2m)+'°C · '+condition(c.weather_code)+'</div><div class="days">'+d.time.slice(0,3).map((day,n)=>'<div><b>'+format(Date.parse(day+'T12:00Z'),{weekday:'short',timeZone:'UTC'})+'</b><span>'+condition(d.weather_code[n])+'</span>'+Math.round(d.temperature_2m_max[n])+'° / '+Math.round(d.temperature_2m_min[n])+'°</div>').join('')+'</div><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo · '+(offline?'Cached ':'')+esc(c.time.replace('T',' '))+'</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>'
 }
 let weatherRequest
 async function getWeather(){
  const place=city.value,[lat,lon]=cities[place],cache=load('weather'+place)
- weatherRequest?.abort()
+ weatherRequest?.abort();weatherRequest=null
  if(cache&&Date.now()-cache.at<900000){forecast(cache.data);return}
+ drawWeather()
  $('#weather').textContent='Loading forecast…'
  const ctl=weatherRequest=new AbortController(),timeout=setTimeout(()=>ctl.abort(),8000)
  try{
- const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=3',{signal:ctl.signal})
+ const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=3',{signal:ctl.signal})
  if(!res.ok)throw Error()
  const data=await res.json()
  if(ctl!==weatherRequest)return
@@ -1105,7 +1259,7 @@ async function getWeather(){
  else{$('#weather').innerHTML='Forecast unavailable. <button>Retry</button>';$('#weather button').onclick=getWeather}
  }finally{clearTimeout(timeout)}
 }
-city.onchange=()=>{save('city',city.value);clockTime();getWeather();fillDrawer()}
+city.onchange=()=>chooseCity(city.value)
 function fillDrawer(){
  $('#listTitle').textContent=view
  $('#count').textContent=list.length+' stories'
@@ -1125,7 +1279,9 @@ drawer.ontoggle=()=>{
  if(drawer.matches(':popover-open')){clockTime();getWeather();fillDrawer()}
 }
 setInterval(()=>{if(drawer.matches(':popover-open'))clockTime()},1000)
-setInterval(()=>{if(drawer.matches(':popover-open'))getWeather()},900000)
+getWeather()
+setInterval(()=>{if(!document.hidden)getWeather()},900000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)getWeather()})
 
 
 
