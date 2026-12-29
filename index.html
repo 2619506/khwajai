@@ -933,7 +933,7 @@ body.hangar-open .planet-rotation-surface {visibility:hidden !important;}
 
 <!-- EARTH & SINGLE MOON -->
 <div class="wheel earth-surface" id="wheel" onclick="showHome()">
-  <button type="button" class="satellite moon-surface pos-left news-moon" onclick="event.stopPropagation(); activeHangar='orbit'; openApp('retronews')" aria-label="Open Retro TV news"><i class="fas fa-tv" aria-hidden="true"></i><span>NEWS TV</span><span class="news-live"><span></span> ON AIR</span></button>
+  <button type="button" class="satellite moon-surface pos-left news-moon" onclick="event.stopPropagation(); activeHangar='orbit'; openApp('retronews')" aria-label="Open Retro TV news"><span class="news-60-shade" aria-hidden="true">60</span><i class="fas fa-tv" aria-hidden="true"></i><span>NEWS TV</span><span class="news-live"><span></span> ON AIR</span></button>
   
   <div class="center-content" id="centerContent">
     <h1 id="ccTitle">KHWAJA AI</h1>
@@ -1850,7 +1850,7 @@ document.addEventListener('mousemove', e => {
     </div>
   </div>
 </div>
-<style>body.hangar-open .news-moon,body.hangar-open #coming-soon-planet{visibility:hidden !important;pointer-events:none !important;}</style>
+<style>.news-moon{overflow:hidden}.news-60-shade{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 54px 'Arial Rounded MT Bold',Arial,sans-serif;color:#2f343b;opacity:.18;letter-spacing:-.08em;pointer-events:none;z-index:1}.news-moon>*:not(.news-60-shade):not(canvas){position:relative;z-index:2}body.hangar-open .news-moon,body.hangar-open #coming-soon-planet{visibility:hidden !important;pointer-events:none !important;}</style>
 <script>
 (function(){
   var planet=document.getElementById('coming-soon-planet');
