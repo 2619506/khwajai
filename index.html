@@ -1821,7 +1821,7 @@ document.addEventListener('mousemove', e => {
 <style>
 #coming-soon-orbit{position:fixed;left:50%;top:50%;width:0;height:0;z-index:40;pointer-events:none}
 #coming-soon-planet{pointer-events:auto;position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border:none;background:transparent;cursor:pointer;color:#fff;font-family:inherit;padding:0}
-#coming-soon-planet .sphere{display:block;position:relative;width:132px;height:132px;margin:9px auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 30%,#fff7cc,#ffd54d 38%,#ff8a3d 68%,#8a3b12);box-shadow:0 0 34px rgba(255,190,60,.8),0 0 10px rgba(255,220,140,.9),inset -22px -18px 34px rgba(0,0,0,.65)}
+#coming-soon-planet .sphere{display:block;position:relative;width:132px;height:132px;margin:9px auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 30%,#fff7cc,#ffd54d 38%,#ff8a3d 68%,#8a3b12);box-shadow:inset -22px -18px 34px rgba(0,0,0,.65)}
 #coming-soon-planet .sphere img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
 #coming-soon-planet .sphere img.active{opacity:1}
 #coming-soon-planet .sphere::after{content:'';position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.6),rgba(255,255,255,0) 42%),radial-gradient(circle at 80% 84%,rgba(0,0,0,.78),rgba(0,0,0,0) 58%);box-shadow:inset -24px -20px 36px rgba(0,0,0,.7),inset 14px 12px 26px rgba(255,255,255,.35)}
@@ -1850,63 +1850,38 @@ document.addEventListener('mousemove', e => {
     </div>
   </div>
 </div>
+<style>body.hangar-open .news-moon,body.hangar-open #coming-soon-planet{visibility:hidden !important;pointer-events:none !important;}</style>
 <script>
 (function(){
   var planet=document.getElementById('coming-soon-planet');
-  var orbit=document.getElementById('coming-soon-orbit');
-  if(!planet||!orbit)return;
+  var moon=document.querySelector('.news-moon');
+  if(!planet||!moon)return;
+  document.body.appendChild(planet);
+  document.body.appendChild(moon);
+  planet.style.position='fixed';planet.style.left='50%';planet.style.top='50%';planet.style.margin='-75px 0 0 -75px';
+  moon.style.position='fixed';moon.style.left='50%';moon.style.top='50%';moon.style.margin='-40px 0 0 -40px';
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var a=0,b=0;
-  function resize(){a=Math.min(window.innerWidth*0.36,380);b=Math.min(window.innerHeight*0.30,250);}
+  var pa=0,pb=0,ma=0,mb=0;
+  function resize(){pa=Math.min(window.innerWidth*0.36,380);pb=Math.min(window.innerHeight*0.30,250);ma=Math.min(window.innerWidth*0.31,330);mb=Math.min(window.innerHeight*0.33,270);}
   resize();
   window.addEventListener('resize',resize);
-  function place(angle){
+  function place(el,angle,a,b){
     var s=Math.sin(angle);
-    planet.style.transform='translate('+(a*Math.cos(angle))+'px,'+(b*s)+'px) scale('+(0.85+0.35*s)+')';
-    planet.style.opacity=(0.775+0.225*s).toFixed(3);
-    planet.style.zIndex=s>0?'60':'1';
-    orbit.style.zIndex='40';
+    el.style.transform='translate('+(a*Math.cos(angle))+'px,'+(b*s)+'px) scale('+(0.85+0.35*s)+')';
+    el.style.opacity='1';
+    el.style.zIndex=s>0?'60':'1';
   }
   var slides=planet.querySelectorAll('.cs-slide');
   var product=document.getElementById('coming-soon-product');
   var slideIndex=0;
   if(!reduced.matches&&slides.length>1){setInterval(function(){slides[slideIndex].classList.remove('active');slideIndex=(slideIndex+1)%slides.length;slides[slideIndex].classList.add('active');if(product)product.textContent=slides[slideIndex].getAttribute('data-name');},3000);}
-  if(reduced.matches){place(0);return;}
+  if(reduced.matches){place(planet,0,pa,pb);place(moon,Math.PI,ma,mb);return;}
   var start=null;
   function frame(time){
     if(start===null)start=time;
-    place(((time-start)/24000)*Math.PI*2);
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
-</script>
-<style>body.hangar-open .news-moon{visibility:hidden !important;pointer-events:none !important;}</style>
-<script>
-(function(){
-  var moon=document.querySelector('.news-moon');
-  if(!moon)return;
-  document.body.appendChild(moon);
-  moon.style.position='fixed';
-  moon.style.left='50%';
-  moon.style.top='50%';
-  moon.style.margin='-40px 0 0 -40px';
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var a=0,b=0;
-  function resize(){a=Math.min(window.innerWidth*0.30,320);b=Math.min(window.innerHeight*0.34,270);}
-  resize();
-  window.addEventListener('resize',resize);
-  function place(angle){
-    var s=Math.sin(angle);
-    moon.style.transform='translate('+(a*Math.cos(angle))+'px,'+(b*s)+'px) scale('+(0.85+0.35*s)+')';
-    moon.style.opacity=(0.775+0.225*s).toFixed(3);
-    moon.style.zIndex=s>0?'60':'35';
-  }
-  if(reduced.matches){place(Math.PI);return;}
-  var start=null;
-  function frame(time){
-    if(start===null)start=time;
-    place(Math.PI-((time-start)/30000)*Math.PI*2);
+    var angle=((time-start)/28000)*Math.PI*2;
+    place(planet,angle,pa,pb);
+    place(moon,angle+Math.PI,ma,mb);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
