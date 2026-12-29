@@ -1053,15 +1053,7 @@ body.hangar-open .planet-rotation-surface {visibility:hidden !important;}
                 <p id="modal-project-goal">Goal text goes here...</p>
             </div>
 
-            <div id="modal-coming-soon" class="info-section" style="display:none">
-  <h3>Coming Soon</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
-    <figure style="margin:0"><img src="images/rapidoc-ai.jpg" alt="Rapidoc AI" style="width:100%;border-radius:12px"><figcaption>Rapidoc AI — Coming Soon</figcaption></figure>
-    <figure style="margin:0"><img src="images/port-meridian.jpg" alt="Port Meridian — Kids City Adventures" style="width:100%;border-radius:12px"><figcaption>Port Meridian — Coming Soon</figcaption></figure>
-    <figure style="margin:0"><img src="images/yellink.jpg" alt="Yellink" style="width:100%;border-radius:12px"><figcaption>Yellink — Coming Soon</figcaption></figure>
-  </div>
-</div>
-<div class="info-grid">
+            <div class="info-grid">
                 <div class="info-section">
                     <h3><i class="fa-solid fa-screws-gutter"></i> Tools & Stack</h3>
                     <ul id="modal-project-tools"></ul>
@@ -1420,7 +1412,6 @@ function openProjectInfo(appId) {
     document.getElementById('modal-project-title').innerText = data.title;
     document.getElementById('modal-project-why').innerHTML = data.why;
     document.getElementById('modal-project-goal').innerHTML = data.goal;
-    document.getElementById('modal-coming-soon').style.display = (appId === 'RapidocAI') ? 'block' : 'none';
 
     const toolsList = document.getElementById('modal-project-tools');
     toolsList.innerHTML = '';
@@ -1827,5 +1818,35 @@ document.addEventListener('mousemove', e => {
 })();
 </script>
 
+<style>
+#coming-soon-orbit{position:fixed;left:50%;top:50%;width:0;height:0;z-index:40;pointer-events:none}
+#coming-soon-planet{pointer-events:auto;position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border:none;background:transparent;cursor:pointer;animation:cs-orbit 20s linear infinite;color:#fff;font-family:inherit}
+#coming-soon-planet .sphere{display:block;width:64px;height:64px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff7cc,#ffd54d 38%,#ff8a3d 68%,#8a3b12);box-shadow:0 0 28px rgba(255,190,60,.85),inset -14px -10px 24px rgba(0,0,0,.45)}
+#coming-soon-planet .label{display:block;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-shadow:0 2px 8px #000}
+@keyframes cs-orbit{0%{transform:translate(min(36vw,360px),0) scale(.82);opacity:.92}25%{transform:translate(0,min(30vh,240px)) scale(1.18);opacity:1}50%{transform:translate(max(-36vw,-360px),0) scale(.82);opacity:.92}75%{transform:translate(0,max(-30vh,-240px)) scale(.52);opacity:.55}100%{transform:translate(min(36vw,360px),0) scale(.82);opacity:.92}}
+@media (prefers-reduced-motion:reduce){#coming-soon-planet{animation:none;transform:translate(min(36vw,360px),0)}}
+#coming-soon-panel{position:fixed;inset:0;z-index:3000000;display:none;align-items:center;justify-content:center;background:rgba(2,6,18,.78);backdrop-filter:blur(6px)}
+#coming-soon-panel.open{display:flex}
+#coming-soon-card{width:min(920px,92vw);max-height:88vh;overflow:auto;background:rgba(8,18,36,.96);border:1px solid rgba(120,220,255,.45);border-radius:22px;padding:24px;color:#eaf6ff;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+#coming-soon-card h2{margin:0 0 4px;letter-spacing:.12em}
+#coming-soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+.cs-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px}
+.cs-item img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.cs-item h3{margin:12px 0 2px}.cs-cat{opacity:.75;font-size:.9em}.cs-soon{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:#ffd54d;color:#231600;font-weight:800;font-size:.8em;letter-spacing:.08em}
+#coming-soon-close{float:right;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;width:38px;height:38px;font-size:20px;cursor:pointer}
+</style>
+<div id="coming-soon-orbit"><button id="coming-soon-planet" type="button" aria-label="Open Coming Soon projects" onclick="document.getElementById('coming-soon-panel').classList.add('open')"><span class="sphere"></span><span class="label">COMING SOON</span></button></div>
+<div id="coming-soon-panel" role="dialog" aria-label="Coming Soon projects" onclick="if(event.target===this)this.classList.remove('open')">
+  <div id="coming-soon-card">
+    <button id="coming-soon-close" type="button" aria-label="Close" onclick="document.getElementById('coming-soon-panel').classList.remove('open')">×</button>
+    <h2>COMING SOON</h2><div>New projects by Farokh, each in its own category.</div>
+    <div id="coming-soon-grid">
+      <div class="cs-item"><img src="images/rapidoc-ai.jpg" alt="Rapidoc AI"><h3>Rapidoc AI</h3><div class="cs-cat">AI Project · Business Intelligence</div><span class="cs-soon">COMING SOON</span></div>
+      <div class="cs-item"><img src="images/port-meridian.jpg" alt="Port Meridian — Kids City Adventures"><h3>Port Meridian</h3><div class="cs-cat">Game · Kids City Adventures</div><span class="cs-soon">COMING SOON</span></div>
+      <div class="cs-item"><img src="images/yellink.jpg" alt="Yellink"><h3>Yellink</h3><div class="cs-cat">Market App · Animated 3D Shops</div><span class="cs-soon">COMING SOON</span></div>
+      <div class="cs-item"><h3>ShopDoc</h3><div class="cs-cat">Business Documents · Smart Templates for Shops</div><span class="cs-soon">COMING SOON</span></div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
