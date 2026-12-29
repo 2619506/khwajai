@@ -1820,11 +1820,9 @@ document.addEventListener('mousemove', e => {
 
 <style>
 #coming-soon-orbit{position:fixed;left:50%;top:50%;width:0;height:0;z-index:40;pointer-events:none}
-#coming-soon-planet{pointer-events:auto;position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border:none;background:transparent;cursor:pointer;animation:cs-orbit 20s linear infinite;color:#fff;font-family:inherit}
+#coming-soon-planet{pointer-events:auto;position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border:none;background:transparent;cursor:pointer;color:#fff;font-family:inherit}
 #coming-soon-planet .sphere{display:block;width:64px;height:64px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff7cc,#ffd54d 38%,#ff8a3d 68%,#8a3b12);box-shadow:0 0 28px rgba(255,190,60,.85),inset -14px -10px 24px rgba(0,0,0,.45)}
 #coming-soon-planet .label{display:block;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-shadow:0 2px 8px #000}
-@keyframes cs-orbit{0%{transform:translate(min(36vw,360px),0) scale(.82);opacity:.92}25%{transform:translate(0,min(30vh,240px)) scale(1.18);opacity:1}50%{transform:translate(max(-36vw,-360px),0) scale(.82);opacity:.92}75%{transform:translate(0,max(-30vh,-240px)) scale(.52);opacity:.55}100%{transform:translate(min(36vw,360px),0) scale(.82);opacity:.92}}
-@media (prefers-reduced-motion:reduce){#coming-soon-planet{animation:none;transform:translate(min(36vw,360px),0)}}
 #coming-soon-panel{position:fixed;inset:0;z-index:3000000;display:none;align-items:center;justify-content:center;background:rgba(2,6,18,.78);backdrop-filter:blur(6px)}
 #coming-soon-panel.open{display:flex}
 #coming-soon-card{width:min(920px,92vw);max-height:88vh;overflow:auto;background:rgba(8,18,36,.96);border:1px solid rgba(120,220,255,.45);border-radius:22px;padding:24px;color:#eaf6ff;box-shadow:0 24px 80px rgba(0,0,0,.6)}
@@ -1848,5 +1846,32 @@ document.addEventListener('mousemove', e => {
     </div>
   </div>
 </div>
+<script>
+(function(){
+  var planet=document.getElementById('coming-soon-planet');
+  var orbit=document.getElementById('coming-soon-orbit');
+  if(!planet||!orbit)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var a=0,b=0;
+  function resize(){a=Math.min(window.innerWidth*0.36,380);b=Math.min(window.innerHeight*0.30,250);}
+  resize();
+  window.addEventListener('resize',resize);
+  function place(angle){
+    var s=Math.sin(angle);
+    planet.style.transform='translate('+(a*Math.cos(angle))+'px,'+(b*s)+'px) scale('+(0.85+0.35*s)+')';
+    planet.style.opacity=(0.775+0.225*s).toFixed(3);
+    planet.style.zIndex=s>0?'60':'1';
+    orbit.style.zIndex=s>0?'60':'1';
+  }
+  if(reduced.matches){place(0);return;}
+  var start=null;
+  function frame(time){
+    if(start===null)start=time;
+    place(((time-start)/24000)*Math.PI*2);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
